@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""generate_fortune.py -- the daily reading of the Wise Goose Oracle.
+"""generate_fortune.py -- the daily reading of the Grumpy Goose Oracle.
 
-Generates a fortune from a fictional fortune teller with a *wise* mood,
-drawn in ASCII art together with a sassy goose (the fortune sits above
-the goose, separated by a divider), and writes the whole card to
-``fortune.md`` in the current directory.
+Generates a fortune from a fictional fortune teller with a *grumpy*
+mood, drawn in ASCII art together with a sassy goose (the fortune sits
+above the goose, separated by a divider). The whole card is wrapped in
+an ASCII border and written to ``fortune.md`` in the current directory.
 
 If ``fortune.md`` already exists, it is moved into the ``old/`` folder
 (timestamped if that name is already taken) before the new file is
@@ -23,90 +23,90 @@ import textwrap
 from datetime import datetime, timezone
 
 # --------------------------------------------------------------------------
-# The oracle: a fictional fortune teller with a wise mood
+# The oracle: a fictional fortune teller with a deeply grumpy mood
 # --------------------------------------------------------------------------
 
-ORACLES = [
-    ("Grandmother Goose", "Keeper of the Ancient Pond"),
-    ("Madame Plume-de-Sagesse", "Elder of the Reeds"),
-    ("The Wise One of the Marsh", "Reader of Feathers and Fates"),
-    ("Sister Quackworth", "Oracle of the Mirror Pond"),
+FORTUNE_TELLERS = [
+    ("Grumpina the Goose", "Fortune Teller (Extremely)"),
+    ("Madame Hiss", "Reader of Feathers, Fates, and Grievances"),
+    ("The Curmudgeon of the Marsh", "Keeper of the Unenthusiastic Crystal Ball"),
+    ("Baroness Quackington", "Fortune Teller, Reluctantly"),
 ]
 
 FORTUNES = [
-    "The pond remembers every stone, and so does time. What you toss in "
-    "today you will scoop up tomorrow, so choose your words like stones "
-    "and your kindnesses like water: both will find their way to you.",
+    "A great opportunity flies your way. You will miss it, as usual. "
+    "I am a bird, not a therapist, but this is concerning.",
 
-    "You seek a shortcut across the marsh, but the marsh has no "
-    "shortcuts -- only paths that look like shortcuts. Walk the long one "
-    "quietly; it is far shorter than the detour of regret.",
+    "Someone is thinking about you. It is not with love. I checked the "
+    "crystals, twice, and I do not have time for this.",
 
-    "The tallest reed bows the least, and it is not weakness to bend. "
-    "Bend where you can, hold where you must, and let the wind take the "
-    "rest. That is the oldest lesson the marsh ever gave anyone.",
+    "Wealth is approaching. Specifically: a small refund you keep "
+    "ignoring. That is your sign to stop being like that.",
 
-    "Do not mistake a honk for thunder. The storm you fear is mostly the "
-    "echo of the one that has already passed. Listen again, my dear: it "
-    "is only you, quietly practicing your courage.",
+    "You will have a wonderful day. Tomorrow. Tomorrow is where all the "
+    "good days are, apparently.",
 
-    "A goose that trusts the river arrives before the one that carries "
-    "the river on its back. Let what is meant to flow, flow, and carry "
-    "only what you can: your own light, and a little patience.",
+    "A long-lost friend will reappear. You will pretend not to notice "
+    "them. This is a pattern, and I am documenting patterns.",
 
-    "You have been re-reading the same leaf, hoping the ink will change. "
-    "The leaf does not change; you do. Put it down and look up -- the "
-    "answer was written in the sky, where you have been all along.",
+    "Your good luck has been temporarily suspended pending review. "
+    "Please hold. No, you may not speak. I do not care.",
 
-    "Patience is not waiting. It is staying in the pond with your eyes "
-    "closed, trusting the fish to find you. The wise never chase; they "
-    "simply make themselves worth catching.",
+    "You will be surrounded by love. And by people who want things from "
+    "you. Mostly the latter, per your standard procedure.",
 
-    "Fortune has a long memory and a very long neck. It watched you last "
-    "winter, sitting exactly where you sit now, and it decided: yes, "
-    "this one is ready. It only kept the good news for a good day. "
-    "Today counts.",
+    "The future is bright. Like a streetlamp you refuse to look at. "
+    "Very bright. Directly in your eyes.",
 
-    "The road you fear and the road you want lead to the same pond. Walk "
-    "both with your head held high, and the water will never know the "
-    "difference between your courage and your comfort.",
+    "A goose is watching you. It is me. Put the bread down. We are not "
+    "having a conversation about the bread.",
 
-    "The moon has no neck, and yet it looks down on everyone without "
-    "flinching. Do not be surprised if your own reflection shows up in "
-    "your pond wearing your face. It is you. Be kind to it; it has been "
-    "carrying you all along.",
+    "You will find the courage to do the thing. It will be a different "
+    "thing. It will be fine. You will complain about it anyway.",
+]
+
+SIGNOFFS = [
+    "hmph. you're welcome.",
+    "don't mention it. i wasn't helping.",
+    "i'm billing you for this. hmpf.",
+    "that's all. go away now.",
+    "the crystals said 'hmph'. so hmph.",
+    "next. no, there is no next. you're welcome.",
 ]
 
 # --------------------------------------------------------------------------
-# The sassy goose: raised brow, smug eye, smirking bill, and a Hmph.
+# The sassy goose: raised brow, side-eye, pointed bill, and an "hmph."
 # All rows share one column grid -- do not realign them independently.
 # --------------------------------------------------------------------------
 
 GOOSE_ART = [
-    "                 .-~~~-.       .-~~~~~.",
-    "                /  _    \\      / Hmph!  \\",
-    "                |  o   \\____~ \\        /",
-    "                |      \\__/   '-.__.-'",
-    "                  \\______",
-    "                    |  |",
-    "                   |  |",
-    "                   |  |",
-    "           .-------'  '",
-    "          /           \\",
-    "         /    .-~~~.    \\",
-    "         |    '-----'   |",
-    "          \\             /",
-    "           '-----------'",
-    "             |    |",
-    "             |    |",
-    "            \\__/  \\__/",
+    "               .--------.",                        # top of head
+    "              /          \\",                      # head slope
+    "              |       _  |",                      # raised brow
+    "              |      >   |    ,------.",          # side-eye + speech bubble
+    "              |        />>>~ / hmph.  \\",        # beak + bubble text
+    "               \\        >>>  '--------'",        # chin + bubble base
+    "              \\          /",                      # jaw
+    "                |  |",                            # neck
+    "                |  |",
+    "                |  |",
+    "        .  ~~~~      .",                           # body top (fluffy)
+    "       /              \\",
+    "      |                |",
+    "     |                  |",
+    "    |                    |",
+    "     \\                  /",
+    "      \\                /",
+    "       '              '",
+    "        '------------'",
+    "         (__)    (__) ",                           # feet
 ]
 
 # --------------------------------------------------------------------------
 # Layout helpers
 # --------------------------------------------------------------------------
 
-INNER_WIDTH = 50   # content width between the frame's pipes
+INNER_WIDTH = 52   # content width between the frame's pipes
 TEXT_WIDTH = 44    # wrap width for the fortune text
 
 
@@ -115,12 +115,12 @@ def _edge() -> str:
 
 
 def _frame_row(content: str = "") -> str:
-    return "|" + (" " + content).ljust(INNER_WIDTH) + "|"
+    return "|" + content.ljust(INNER_WIDTH) + "|"
 
 
 def _center(text: str) -> str:
-    if len(text) > INNER_WIDTH - 2:
-        return text[: INNER_WIDTH - 2]
+    if len(text) > INNER_WIDTH:
+        return text[:INNER_WIDTH]
     return text.center(INNER_WIDTH)
 
 
@@ -151,20 +151,21 @@ def _wrap_fortune(text: str) -> list[str]:
 # --------------------------------------------------------------------------
 
 
-def build_document(fortune_text: str, oracle: tuple[str, str], stamp: str) -> str:
-    name, title = oracle
+def build_document(fortune_text: str, teller: tuple[str, str],
+                   signoff: str, stamp: str) -> str:
+    name, title = teller
     top = _edge()
 
-    # Section 1: the fortune (wise words, on top)
+    # Section 1: the fortune (grumpy words, on top)
     fortune_section = [
         "",
-        _center(f"~ The Prophecy of {name} ~"),
-        _center("~ wise of mind, sassy of beak ~"),
+        _center(f"~ {name} ~"),
+        _center(f"~ {title} ~"),
         _center(f"foreseen {stamp}"),
         "",
         *_indent_block(_wrap_fortune(fortune_text)),
         "",
-        _center(f"- {name}, {title}"),
+        _center(f'- {name}, {title}'),
         "",
     ]
 
@@ -172,6 +173,8 @@ def build_document(fortune_text: str, oracle: tuple[str, str], stamp: str) -> st
     goose_section = [
         "",
         *_indent_block(GOOSE_ART),
+        "",
+        _center(f'"{signoff}"'),
         "",
     ]
 
@@ -182,7 +185,7 @@ def build_document(fortune_text: str, oracle: tuple[str, str], stamp: str) -> st
     rows.append(top)
 
     return (
-        "# The Wise Goose Oracle\n"
+        "# The Grumpy Goose Oracle\n"
         "\n"
         f"*{stamp} -- {name}, {title}*\n"
         "\n"
@@ -216,8 +219,9 @@ def main() -> None:
     file_stamp = now.strftime("%Y%m%d_%H%M%S")
 
     fortune = random.choice(FORTUNES)
-    oracle = random.choice(ORACLES)
-    document = build_document(fortune, oracle, stamp)
+    teller = random.choice(FORTUNE_TELLERS)
+    signoff = random.choice(SIGNOFFS)
+    document = build_document(fortune, teller, signoff, stamp)
 
     out_path = os.path.join(os.getcwd(), "fortune.md")
     archived = archive_existing(out_path, file_stamp)
