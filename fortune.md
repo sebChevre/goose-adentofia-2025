@@ -1,28 +1,29 @@
-# The Grumpy Goose Oracle
+# The Sassy Goose Oracle
 
-*2026-11-28 -- The Curmudgeon of the Marsh, Keeper of the Unenthusiastic Crystal Ball*
+*2026-11-29 -- The Lark of the Marsh, Singer of Small, Certain Joys*
 
 ```text
 +====================================================+
 |                                                    |
-|          ~ The Curmudgeon of the Marsh ~           |
-|   ~ Keeper of the Unenthusiastic Crystal Ball ~    |
-|                foreseen 2026-11-28                 |
+|             ~ The Lark of the Marsh ~              |
+|         ~ Singer of Small, Certain Joys ~          |
+|                foreseen 2026-11-29                 |
 |                                                    |
-|    "A long-lost friend will reappear. You will     |
-|    pretend not to notice them. This is a           |
-|    pattern, and I am documenting patterns."        |
+|    "You are walking through a draft of your own    |
+|    life. The final version is kinder than this     |
+|    one."                                           |
 |                                                    |
-|- The Curmudgeon of the Marsh, Keeper of the Unenthu|
+| ~ The Lark of the Marsh, Singer of Small, Certain  |
+|                       Joys ~                       |
 |                                                    |
 +------------------------~*~-------------------------+
 |                                                    |
-|                     .--------.                     |
-|                    /          \                    |
+|                    .------------.                  |
+|                   /            \                   |
 |                    |       _  |                    |
-|                    |      >   |    ,------.        |
-|                    |        />>>~ / hmph.  \       |
-|                     \        >>>  '--------'       |
+|                    |      >   |    ,--------.      |
+|                    |        />>>~  / hmph.  \      |
+|                     \        >>>   '--------'      |
 |                    \          /                    |
 |                      |  |                          |
 |                      |  |                          |
@@ -38,7 +39,8 @@
 |              '------------'                        |
 |               (__)    (__)                         |
 |                                                    |
-|       "don't mention it. i wasn't helping."        |
+| "as the reeds decreed. the reeds do not care what  |
+|                you think of this."                 |
 |                                                    |
 +====================================================+
 ```
