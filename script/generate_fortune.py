@@ -1,16 +1,21 @@
 #!/usr/bin/env python3
-"""generate_fortune.py -- the daily reading of the Sassy Goose Oracle.
+"""generate_fortune.py -- the daily reading of the Wise Goose Oracle.
 
-Generates a fortune from a fictional fortune teller with a *poetic*
-mood. The reading is set in ASCII art: the fortune sits at the top of
-the card, a sassy goose (raised brow, side-eye, pointed bill, and a
-little "hmph." speech bubble) stands below a decorative divider, and
+Generates a fortune from a fictional fortune teller with a *wise*
+mood: Madame Honksworth, a goose who has been reading the pond
+leaves (and tea leaves, on the side) for as long as anyone can
+remember, and who will tell you exactly what she thinks of you
+while doing it.
+
+The reading is rendered as ASCII art: the fortune sits at the top
+of the card, a decorative divider separates it from a sassy goose
+(raised brow, open honking bill, puffed chest, webbed feet), and
 the whole card is wrapped in an ASCII border.
 
-The result is written to ``fortune.md`` in the current directory. If a
-``fortune.md`` already exists there, it is first moved into the
-``old/`` folder (timestamped if that name is already taken) and a
-fresh file is created.
+The result is written to ``fortune.md`` in the current directory.
+If a ``fortune.md`` already exists there, it is first moved into
+the ``old/`` folder (timestamped if that name is already taken)
+and a fresh file is created.
 
 Usage:
     python3 generate_fortune.py
@@ -25,90 +30,95 @@ import textwrap
 from datetime import datetime, timezone
 
 # ---------------------------------------------------------------------------
-# The oracle: fictional fortune tellers with a poetic mood
+# The oracle: a fictional fortune teller with a wise (and sassy) mood
 # ---------------------------------------------------------------------------
 
-FORTUNE_TELLERS = [
-    ("Madame Vane of the Willows", "Reader of Reeds and Regrets"),
-    ("The Poet of the Low Pond", "Keeper of the Murmuring Ball"),
-    ("Sister Quill of the Reeds", "Prophet of Plume and Rain"),
-    ("The Lark of the Marsh", "Singer of Small, Certain Joys"),
-]
+FORTUNE_TELLER = (
+    "Madame Honksworth",
+    "Wise Goose, Reader of Pond and Tea Leaves",
+)
 
 FORTUNES = [
-    "What you have lost is not gone. It folded itself into the wind, "
-    "and the wind, being patient, will return it -- wearing your face.",
+    "You have been avoiding the truth like a cat avoids the bathtub. "
+    "It will not keep waiting for you.",
 
-    "A door you forgot is opening. It creaks the way honest things "
-    "creak, but it opens all the same.",
+    "A door you closed with feeling will open with interest. "
+    "Go back; you have outgrown the grudge.",
 
-    "The moon keeps a ledger of your small kindnesses. It is nearly "
-    "balanced; keep writing, and it will overflow.",
+    "The moon has been keeping your secret. "
+    "It finds you, on the whole, manageable.",
 
-    "You are walking through a draft of your own life. The final "
-    "version is kinder than this one.",
+    "You will soon be told no. "
+    "The universe is not refusing you; it is pacing the story.",
 
-    "Rain is coming for the garden you forgot. Even the forgotten "
-    "grow, if the rain is patient.",
+    "Someone is quietly on your side. "
+    "They have been for longer than you would like to admit.",
 
-    "Someone will hum a song that belongs to you. Do not chase it. "
-    "Songs that find you are already yours.",
+    "Your plans are fine. Your confidence is not. "
+    "Bring both of them to the table.",
 
-    "The road you fear bends where you cannot see. It bends, like all "
-    "good roads, toward home.",
+    "A small kindness you gave away will return wearing a bigger hat. "
+    "Do not gloat.",
 
-    "Your shadow has been practicing courage in the dark. In the "
-    "morning you will notice how tall it stands.",
+    "The answer you seek is already in your pocket. "
+    "You have simply forgotten to read it.",
 
-    "A small, certain joy waits behind the day you think is heavy. "
-    "Heavy days only carry things.",
+    "Fortune favors the patient. "
+    "The impatient may apply, but expect a waiting room.",
 
-    "The stars have written your name on the back of a cloud. Soon, "
-    "someone who needs to find you will read it.",
+    "You are wiser than you look and luckier than you act. "
+    "Work on the second.",
+
+    "A decision you postponed has been doing laps to stay in shape. "
+    "Face it before it starts pull-ups.",
+
+    "You will soon meet an old idea in new clothes. "
+    "Recognize it; it was always yours.",
 ]
 
 SIGNOFFS = [
-    "read from the water; the water was smug about it. hmph.",
-    "written in the sky, smudged by a wing. you're welcome.",
-    "delivered by a goose, because the mail has been on strike since noon.",
+    "the tea leaves were dramatic, as always. so were you. hmph.",
+    "read from the pond. the pond, unusually, agreed with me.",
+    "a reading, not a suggestion. wisdom is final. hmph.",
+    "the crystal ball said hmph; the moon said yes. the moon wins.",
+    "delivered with affection, a raised eyebrow, and one honk.",
     "as the reeds decreed. the reeds do not care what you think of this.",
-    "the crystal ball said 'hmph'; the moon said 'yes'. the moon wins.",
-    "a reading, not a suggestion. hmph. mostly.",
 ]
 
 # ---------------------------------------------------------------------------
-# The sassy goose: raised brow, side-eye, pointed bill, and an "hmph."
+# The sassy goose: raised brow, open honking bill, puffed chest, webbed feet.
 # All rows share one column grid -- do not realign them independently.
 # ---------------------------------------------------------------------------
 
 GOOSE_ART = [
-    "              .------------.",                       # crown of the head
-    "             /            \\",                       # forehead
-    "              |       _  |",                         # raised brow (sassy)
-    "              |      >   |    ,--------.",           # side-eye + bubble top
-    "              |        />>>~  / hmph.  \\",          # pointed bill + bubble
-    "               \\        >>>   '--------'",           # chin + bubble base
-    "              \\          /",                          # jaw
-    "                |  |",                                 # neck
-    "                |  |",
-    "                |  |",
-    "        .  ~~~~      .",                              # body top (fluffy)
-    "       /              \\",
-    "      |                |",
-    "     |                  |",
-    "    |                    |",
-    "     \\                  /",
-    "      \\                /",
-    "       '              '",
-    "        '------------'",
-    "         (__)    (__) ",                             # feet
+    "         .----.",
+    "    /\\  (_     )",
+    "   /  \\ (o     )",
+    "         \\____/",
+    "         |    |",
+    "         |    |",
+    "         |    |",
+    "         |    |",
+    "         |    |",
+    "         |    |",
+    "        .------------------------~",
+    "       /                         \\",
+    "      /                           \\",
+    "     |      .--------.            \\",
+    "     |     (        )             \\",
+    "     |      '--------'            \\",
+    "      \\                           /",
+    "       \\_________________________/",
+    "              |  |        |  |",
+    "              |  |        |  |",
+    "             _|__|        |__|",
 ]
 
 # ---------------------------------------------------------------------------
 # Layout helpers
 # ---------------------------------------------------------------------------
 
-INNER_WIDTH = 52   # content width between the frame's pipes
+INNER_WIDTH = 48   # content width between the frame's pipes
 TEXT_WIDTH = 44    # wrap width for the fortune text
 
 
@@ -154,20 +164,17 @@ def _wrap_fortune(text: str) -> list[str]:
 # ---------------------------------------------------------------------------
 
 
-def build_document(fortune_text: str, teller: tuple[str, str],
-                   signoff: str, stamp: str) -> str:
-    name, title = teller
+def build_document(fortune_text: str, signoff: str, stamp: str) -> str:
+    name, title = FORTUNE_TELLER
 
-    # Section 1: the poetic fortune (on top)
+    # Section 1: the wise fortune (on top)
     fortune_section = [
         "",
         *_fit(f"~ {name} ~"),
         *_fit(f"~ {title} ~"),
-        _fit(f"foreseen {stamp}")[0],
+        *_fit(f"foreseen {stamp} -- mood: wise"),
         "",
         *_indent_block(_wrap_fortune(fortune_text)),
-        "",
-        *_fit(f"~ {name}, {title} ~"),
         "",
     ]
 
@@ -187,9 +194,9 @@ def build_document(fortune_text: str, teller: tuple[str, str],
     rows.append(_edge())
 
     return (
-        "# The Sassy Goose Oracle\n"
+        "# The Wise Goose Fortune\n"
         "\n"
-        f"*{stamp} -- {name}, {title}*\n"
+        f"*{stamp} -- {name}, {title} -- mood: wise*\n"
         "\n"
         "```text\n"
         + "\n".join(rows)
@@ -217,13 +224,12 @@ def archive_existing(path: str, file_stamp: str) -> str | None:
 
 def main() -> None:
     now = datetime.now(timezone.utc)
-    stamp = now.strftime("%Y-%m-%d")
+    stamp = now.strftime("%A, %B %d, %Y")
     file_stamp = now.strftime("%Y%m%d_%H%M%S")
 
     fortune = random.choice(FORTUNES)
-    teller = random.choice(FORTUNE_TELLERS)
     signoff = random.choice(SIGNOFFS)
-    document = build_document(fortune, teller, signoff, stamp)
+    document = build_document(fortune, signoff, stamp)
 
     out_path = os.path.join(os.getcwd(), "fortune.md")
     archived = archive_existing(out_path, file_stamp)

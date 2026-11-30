@@ -1,46 +1,44 @@
-# The Sassy Goose Oracle
+# The Wise Goose Fortune
 
-*2026-11-29 -- The Lark of the Marsh, Singer of Small, Certain Joys*
+*Monday, November 30, 2026 -- Madame Honksworth, Wise Goose, Reader of Pond and Tea Leaves -- mood: wise*
 
 ```text
-+====================================================+
-|                                                    |
-|             ~ The Lark of the Marsh ~              |
-|         ~ Singer of Small, Certain Joys ~          |
-|                foreseen 2026-11-29                 |
-|                                                    |
-|    "You are walking through a draft of your own    |
-|    life. The final version is kinder than this     |
-|    one."                                           |
-|                                                    |
-| ~ The Lark of the Marsh, Singer of Small, Certain  |
-|                       Joys ~                       |
-|                                                    |
-+------------------------~*~-------------------------+
-|                                                    |
-|                    .------------.                  |
-|                   /            \                   |
-|                    |       _  |                    |
-|                    |      >   |    ,--------.      |
-|                    |        />>>~  / hmph.  \      |
-|                     \        >>>   '--------'      |
-|                    \          /                    |
-|                      |  |                          |
-|                      |  |                          |
-|                      |  |                          |
-|              .  ~~~~      .                        |
-|             /              \                       |
-|            |                |                      |
-|           |                  |                     |
-|          |                    |                    |
-|           \                  /                     |
-|            \                /                      |
-|             '              '                       |
-|              '------------'                        |
-|               (__)    (__)                         |
-|                                                    |
-| "as the reeds decreed. the reeds do not care what  |
-|                you think of this."                 |
-|                                                    |
-+====================================================+
++================================================+
+|                                                |
+|             ~ Madame Honksworth ~              |
+| ~ Wise Goose, Reader of Pond and Tea Leaves ~  |
+|foreseen Monday, November 30, 2026 -- mood: wise|
+|                                                |
+|  "You have been avoiding the truth like a cat  |
+|  avoids the bathtub. It will not keep waiting  |
+|  for you."                                     |
+|                                                |
++----------------------~*~-----------------------+
+|                                                |
+|               .----.                           |
+|          /\  (_     )                          |
+|         /  \ (o     )                          |
+|               \____/                           |
+|               |    |                           |
+|               |    |                           |
+|               |    |                           |
+|               |    |                           |
+|               |    |                           |
+|               |    |                           |
+|              .------------------------~        |
+|             /                         \        |
+|            /                           \       |
+|           |      .--------.            \       |
+|           |     (        )             \       |
+|           |      '--------'            \       |
+|            \                           /       |
+|             \_________________________/        |
+|                    |  |        |  |            |
+|                    |  |        |  |            |
+|                   _|__|        |__|            |
+|                                                |
+|  "as the reeds decreed. the reeds do not care  |
+|            what you think of this."            |
+|                                                |
++================================================+
 ```
