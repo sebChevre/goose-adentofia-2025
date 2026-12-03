@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Madame Ganderella.
+"""generate_fortune.py — a fortune from Professor Ganderwick.
 
-Madame Ganderella, Third of her name, Oracle of the Foggy Pond, is a
-fictional fortune teller of an introspective and mildly sassy
-disposition. Each run gandered up a random fortune from the fog,
-renders it inside an ASCII border with a sassy goose drawn beneath
-the words, and writes the result to ``fortune.md`` in the current
-directory.
+Professor Ganderwick, Ph.D., Sage of the Deep Pond, is a fictional
+goose fortune teller in a WISE mood. Each run picks a random
+fortune, renders it inside an ASCII border (fortune on top, a
+divider, then a sassy goose underneath), and writes the result to
+``fortune.md`` in the current directory.
 
 If ``fortune.md`` already exists, it is moved into the ``old/``
-folder (stamped with the current date and time) and a fresh fortune
-is written in its place.
+folder (stamped with the current date and time) and a fresh
+fortune is written in its place.
 
 Usage:
     python3 generate_fortune.py [seed]
@@ -26,95 +25,85 @@ from datetime import datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Persona
+# Persona (wise mood)
 # ---------------------------------------------------------------------------
 
-ORACLE_NAME = "Madame Ganderella"
-ORACLE_TITLE = "Third of her name, Oracle of the Foggy Pond"
+ORACLE_NAME = "Professor Ganderwick, Ph.D."
+ORACLE_TITLE = "Sage of the Deep Pond"
+MOOD = "wise"
 
 FORTUNES: list[str] = [
     (
-        "The pond shows you watching yourself watching yourself, and "
-        "neither of you is impressed. This is the point. You never "
-        "needed the approval of the one you keep imitating."
+        "What the pond knows, the duck need not announce. You already "
+        "hold the answer you keep looking for in the ripples. Look at "
+        "yourself for a moment; the water has been showing you."
     ),
     (
-        "A question you have been circling for weeks will surface "
-        "tonight, wearing your own face. Answer it gently. It is not "
-        "lost; it is only tired of being ignored, and it holds no "
-        "grudge."
+        "Patience is not waiting; it is the art of turning a long wait "
+        "into a long view. You are further along than the ones who "
+        "left first. The pond can verify this."
     ),
     (
-        "Your energy this week is sixty percent 'fine, really' and "
-        "forty percent quietly plotting. The stars approve of the "
-        "plotting. The stars disapprove of the 'fine, really.' "
-        "It shows."
+        "A wise bird chooses its words the way it chooses its seeds: "
+        "carefully, and mostly the ones that will feed it. The rest "
+        "float by. Let them."
     ),
     (
-        "You are holding a thought so long it has become a habit. "
-        "Set it down for one afternoon and watch what grows in the "
-        "space. Water grows, of course. I am a pond. I know these "
-        "things."
+        "The storm you fear is already a story you are telling. Tell "
+        "it again, but end it with the calm you already know. The "
+        "fog will not argue."
     ),
     (
-        "The fog shows a version of you from last year, still "
-        "waiting for an apology. Tell the fog it is not coming, "
-        "then keep walking. The fog knows. The fog is not crying; "
-        "that is condensation."
+        "Do not sharpen the stick to poke the water. The water is not "
+        "the problem, and neither is the answer. It is the stillness "
+        "in between. That is yours to keep."
     ),
     (
-        "There is a small, true thing about yourself you have not "
-        "yet said out loud. The moon says it is lighter than you "
-        "think. The moon has said this about everything for four "
-        "billion years and is usually right."
+        "Someone will ask for your wisdom today. Give them the truth, "
+        "but keep a goose in it. They will remember the goose."
     ),
     (
-        "Your aura has the pattern of someone who apologizes to "
-        "furniture. You may stop. The furniture is not keeping "
-        "score. I have kept the score for you. It is zero. "
-        "You are ahead."
+        "A seed in the ground is not lost; it is under consultation. "
+        "Give your current silence one more season. It is working on "
+        "your behalf, and it does not rush."
     ),
     (
-        "A door you forgot you closed is about to open. Walk "
-        "through with your head up, your wings tucked, and the "
-        "expression of someone who always knew this would happen. "
-        "It is working."
-    ),
-    (
-        "The cards say: 'you are the thing you keep wondering "
-        "about.' They are a little dramatic, but they are right. "
-        "Be kind to it. It has been waiting in the pond a while, "
-        "and it is getting thirsty."
-    ),
-    (
-        "This week you will be right about something small, and no "
-        "one will notice. It still counts. The pond counts "
-        "everything. The pond keeps a ledger, and as of this "
-        "moment, you are ahead."
+        "You have been carrying a question like a stone to the pond. "
+        "Put it in the water. It will not sink. You will walk back "
+        "with both paws free."
     ),
 ]
 
-# The goose. Sassy: half-lidded eyes, fluffed feathers, and one leg
-# raised (the other one is a lie, and she is very proud of it).
+# The sassy goose. Wise mood, delivered with attitude: one eye open,
+# one eye squinting in quiet judgment, beak of knowing, and a tiny
+# "hmph." for the uninitiated.
 GOOSE = r"""
-                 __
-              .-~~~~-.
-             ( -    - )
-             (  \__/  )
-              \  ~~  /
-               |    |
-               |    |
-        ,~~~~+--------+~~~~,
-        ( ~ ~ ~ ~ ~ ~ ~ ~  )
-        ( ~ ~ ~ ~ ~ ~ ~ ~  )
-        '~~~~~~~ ~~~~~~~~~~'
-               ||
-               ||
-              _||_
-              ~ ~ ~ ~
+                                 "hmph."
+                       .-~~~~~~~~-.
+                      /  o      __ \
+                     |   \     /  \
+                     |    \   /    |
+                     |     \ /     |
+                     |     /\      |
+                     |    /  \     |
+                     |     \/      |
+                      \           /
+                       '-.______.-'
+                     .-~~~\____/~~~-.
+                   / ~ ~ ~              ~ ~ \
+                  (   ,---------------,        )
+                  (  /                 \       )
+                  (  \                 /       )
+                  (   '---------------'        )
+                   \                           /
+                    '--------------------------'
+                       |  |              |  |
+                       |  |              |  |
+                      _|  |_            _|  |_
+                     (______)          (______)
 """.strip("\n")
 
-GOOSE_CAPTION = "* the goose is not crying; it is fog *"
+GOOSE_CAPTION = "* hmph. wisdom, as always, delivered. *"
 
 # ---------------------------------------------------------------------------
 # Layout
@@ -124,8 +113,8 @@ INNER_WIDTH = 68  # columns between the side borders
 WRAP_WIDTH = 56   # wrap width for the fortune text
 QUOTE_INDENT = 6  # left indent for the fortune text
 
-FLOURISH = "*~" * 20
-DIVIDER = "-" * 22 + " *" + "-" * 22
+FLOURISH = "*~" * 15
+DIVIDER = "~" * 12 + "  *  " + "~" * 12
 
 
 def _center(text: str) -> str:
@@ -135,13 +124,14 @@ def _center(text: str) -> str:
 
 def _box(content: list[str]) -> str:
     """Wrap content lines in an ASCII border."""
-    bar = "+" + "=" * INNER_WIDTH + "+"
-    rows = [bar]
+    top = "+" + "=" * INNER_WIDTH + "+"
+    bottom = "+" + "-" * INNER_WIDTH + "-"
+    rows = [top]
     for line in content:
         if len(line) > INNER_WIDTH:
             raise ValueError(f"line wider than the border: {line!r}")
         rows.append("|" + line.ljust(INNER_WIDTH) + "|")
-    rows.append(bar)
+    rows.append(bottom)
     return "\n".join(rows)
 
 
@@ -161,12 +151,13 @@ def build_fortune(fortune: str, when: str) -> str:
     content: list[str] = [
         "",
         _center(FLOURISH),
-        _center("THE FOGGY POND ORACLE"),
+        _center("T H E   W I S E   G O O S E   F O R T U N E   T E L L E R"),
         _center(FLOURISH),
         "",
-        _center("~ a fortune gandered up by ~"),
+        _center("~ a fortune from ~"),
         _center(ORACLE_NAME),
         _center(ORACLE_TITLE),
+        _center(f"mood: {MOOD}"),
         "",
     ]
     content.extend(" " * QUOTE_INDENT + line for line in quote)
@@ -185,7 +176,7 @@ def build_fortune(fortune: str, when: str) -> str:
             "",
             _center(GOOSE_CAPTION),
             "",
-            _center(f"cast upon {when} by the fog"),
+            _center(f"cast upon {when} by the sage"),
             "",
         ]
     )
@@ -202,8 +193,9 @@ def main() -> None:
     box = build_fortune(fortune, when)
 
     document = (
-        "# \U0001fABF Fortune from the Foggy Pond\n\n"
-        f"*{ORACLE_NAME}, {ORACLE_TITLE} — cast on {when}*\n\n"
+        "# \U0001fABF Fortune of the Wise Goose\n\n"
+        f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
+        f"mood: {MOOD} — cast on {when}*\n\n"
         f"```text\n{box}\n```\n"
     )
 
