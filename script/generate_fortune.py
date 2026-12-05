@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Sister Ponderosa.
+"""generate_fortune.py — a fortune from Madame Plume.
 
-Sister Ponderosa, Ph.D., Oracle of the Inner Pond, is a fictional
-goose fortune teller in an INTROSPECTIVE mood. Each run picks a
-random fortune, renders it inside an ASCII border (the fortune on
+Madame Plume, Poet Laureate of the Rhyming Reeds, is a fictional
+goose fortune teller in a POETIC mood. Each run picks a random
+rhyming verse, renders it inside an ASCII border (the fortune on
 top, a divider, then a sassy goose underneath), and writes the
 result to ``fortune.md`` in the current directory.
 
@@ -20,71 +20,72 @@ from __future__ import annotations
 import random
 import shutil
 import sys
-import textwrap
 from datetime import datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Persona (introspective mood)
+# Persona (poetic mood)
 # ---------------------------------------------------------------------------
 
-ORACLE_NAME = "Sister Ponderosa, Ph.D."
-ORACLE_TITLE = "Oracle of the Inner Pond"
-MOOD = "introspective"
+ORACLE_NAME = "Madame Plume, Poet Laureate"
+ORACLE_TITLE = "of the Rhyming Reeds"
+MOOD = "poetic"
 
-FORTUNES: list[str] = [
-    (
-        "The answer you keep looking for is not out there; it is in "
-        "here, and it has been waving for a while. You are not lost. "
-        "You are merely thinking very slowly, and very seriously."
-    ),
-    (
-        "You have been carrying other people's opinions like stones "
-        "in your pockets. Tilt your head and let them pour out. The "
-        "pond does not judge; it only reflects, and right now it is "
-        "showing you lighter."
-    ),
-    (
-        "Introspection is a mirror, not a maze. There is no exit to "
-        "find and no self to solve. Stand still in front of it long "
-        "enough, and the reflection waves back."
-    ),
-    (
-        "The loudest thought in your head is rarely the truest one. "
-        "Give the quiet thought a seat at the table. It has been "
-        "holding its tongue out of politeness."
-    ),
-    (
-        "You are not a riddle to be solved; you are a pond to be "
-        "understood, with moods, depths, and the occasional sassy "
-        "goose. Sit by your own shore today."
-    ),
-    (
-        "What you resist, persists. What you reflect upon, dissolves "
-        "— at least the sharp edges do. Go on, stare into your own "
-        "depths. I will honk if you start looking too pretty."
-    ),
-    (
-        "The past is a ripple that has already passed. The future is "
-        "one that has not yet come. You exist in this one, still "
-        "moment, and for once, that is enough."
-    ),
-    (
-        "You keep asking the pond for directions, but the pond has "
-        "no directions; it only has depth. And so do you. Go a "
-        "little deeper — but not so deep that you miss dinner."
-    ),
+# Rhyming verses, one per line. Slightly sassy, mostly sincere.
+FORTUNES: list[list[str]] = [
+    [
+        "The stars have stitched a new design",
+        "around the lettering of your name.",
+        "What you call a mere coincidence —",
+        "they call a promise, not a game.",
+    ],
+    [
+        "Gold will come — you've been told;",
+        "it grows the more you give.",
+        "A fortune is not what you hold —",
+        "it's the light you let it live.",
+    ],
+    [
+        "A quarrel turns to gentle laughter",
+        "before the next full moon;",
+        "a book once closed swings wide open —",
+        "walk through it, don't look down.",
+    ],
+    [
+        "Hold your dreams a little lighter still —",
+        "heavy dreams crack the crystal.",
+        "Walk softly where the willows sway;",
+        "the river does the carrying.",
+    ],
+    [
+        "Someone you dismissed holds the key,",
+        "patient as a reed.",
+        "The door was never really locked —",
+        "you were only on the wrong side of it.",
+    ],
+    [
+        "Be kind — it suits you.",
+        "Wear it like a hat.",
+        "The world is full of storms —",
+        "be someone's weather.",
+    ],
+    [
+        "You are not behind — you are in the second act;",
+        "the first was just you learning the lines.",
+        "What you call a stumble,",
+        "the reeds call a figure in the dance.",
+    ],
 ]
 
-# The sassy goose, mid-ponderation. One eyebrow raised in quiet
-# judgment, beak of opinion, folded wing, webbed feet, standing on
-# a little water, and a speech bubble for the uninitiated.
+# The sassy goose, mid-quip. One raised brow, a beak of opinion,
+# folded wings, webbed feet, standing on a little water, with a
+# speech bubble for the uninitiated.
 GOOSE = r"""
       .----------------.
-      | hmph. you've   |
-      | mused on this  |
-      | before. I've   |
-      | seen the look. |
+      | hmph. poetry   |
+      | is honking in  |
+      | three-four     |
+      | time.          |
       '--------,-------'
                  \
                    \
@@ -110,17 +111,16 @@ GOOSE = r"""
                  ~ ~ ~ ~ ~
 """.strip("\n")
 
-GOOSE_CAPTION = "* hmph. deep thoughts, delivered with attitude. *"
+GOOSE_CAPTION = "* hmph. verse first, sass second. *"
 
 # ---------------------------------------------------------------------------
 # Layout
 # ---------------------------------------------------------------------------
 
 INNER_WIDTH = 56  # columns between the side borders
-WRAP_WIDTH = 46   # wrap width for the fortune text
 QUOTE_INDENT = 4  # left indent for the fortune text
 
-TITLE_FLOURISH = "*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~"
+TITLE_FLOURISH = "*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~"
 
 
 def _center(text: str) -> str:
@@ -148,23 +148,21 @@ def _box(content: list[str]) -> str:
     return "\n".join(rows)
 
 
-def build_fortune(fortune: str, when: str) -> str:
-    """Render the full bordered fortune for one fortune text."""
-    wrapped = textwrap.wrap(fortune, WRAP_WIDTH) or ["..."]
-
-    quote = []
-    for i, line in enumerate(wrapped):
+def build_fortune(poem: list[str], when: str) -> str:
+    """Render the full bordered fortune for one verse."""
+    quote: list[str] = []
+    for i, line in enumerate(poem):
         if i == 0:
             quote.append(f'"{line}')
-        elif i == len(wrapped) - 1:
-            quote.append(f"{line}\"")
+        elif i == len(poem) - 1:
+            quote.append(f'{line}"')
         else:
             quote.append(line)
 
     content: list[str] = [
         "",
         _center(TITLE_FLOURISH),
-        _center("T H E   P E N S I V E   G O O S E"),
+        _center("T H E   P O E T I C   G O O S E"),
         _center(TITLE_FLOURISH),
         "",
         _center("~ a fortune from ~"),
@@ -193,7 +191,7 @@ def build_fortune(fortune: str, when: str) -> str:
             "",
             _center(GOOSE_CAPTION),
             "",
-            _center(f"cast upon {when} by the oracle of the pond"),
+            _center(f"cast upon {when} by the poet of the reeds"),
             "",
         ]
     )
@@ -206,11 +204,11 @@ def main() -> None:
 
     now = datetime.now()
     when = now.strftime("%Y-%m-%d %H:%M")
-    fortune = random.choice(FORTUNES)
-    box = build_fortune(fortune, when)
+    poem = random.choice(FORTUNES)
+    box = build_fortune(poem, when)
 
     document = (
-        "# \U0001fABF Fortune of the Introspective Goose\n\n"
+        "# \U0001fABF Fortune of the Poetic Goose\n\n"
         f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
         f"mood: {MOOD} — cast on {when}*\n\n"
         f"```text\n{box}\n```\n"

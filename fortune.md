@@ -1,33 +1,33 @@
-# 🪿 Fortune of the Introspective Goose
+# 🪿 Fortune of the Poetic Goose
 
-*Sister Ponderosa, Ph.D. — Oracle of the Inner Pond, mood: introspective — cast on 2026-12-04 19:37*
+*Madame Plume, Poet Laureate — of the Rhyming Reeds, mood: poetic — cast on 2026-12-05 19:03*
 
 ```text
 +========================================================+
 |                                                        |
-|        *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~        |
-|           T H E   P E N S I V E   G O O S E            |
-|        *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~        |
+|       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
+|            T H E   P O E T I C   G O O S E             |
+|       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
 |                                                        |
 |                   ~ a fortune from ~                   |
-|                Sister Ponderosa, Ph.D.                 |
-|                Oracle of the Inner Pond                |
-|                  mood: introspective                   |
+|              Madame Plume, Poet Laureate               |
+|                  of the Rhyming Reeds                  |
+|                      mood: poetic                      |
 |                                                        |
-|    "The answer you keep looking for is not out         |
-|    there; it is in here, and it has been waving        |
-|    for a while. You are not lost. You are merely       |
-|    thinking very slowly, and very seriously."          |
+|    "Someone you dismissed holds the key,               |
+|    patient as a reed.                                  |
+|    The door was never really locked —                  |
+|    you were only on the wrong side of it."             |
 |                                                        |
-|      — Sister Ponderosa, Ph.D.                         |
+|      — Madame Plume, Poet Laureate                     |
 |                                                        |
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
 |                                                        |
 |                      .----------------.                |
-|                      | hmph. you've   |                |
-|                      | mused on this  |                |
-|                      | before. I've   |                |
-|                      | seen the look. |                |
+|                      | hmph. poetry   |                |
+|                      | is honking in  |                |
+|                      | three-four     |                |
+|                      | time.          |                |
 |                      '--------,-------'                |
 |                                    \                   |
 |                                     \                  |
@@ -52,9 +52,9 @@
 |                                 (______)               |
 |                                ~ ~ ~ ~ ~               |
 |                                                        |
-|   * hmph. deep thoughts, delivered with attitude. *    |
+|          * hmph. verse first, sass second. *           |
 |                                                        |
-|  cast upon 2026-12-04 19:37 by the oracle of the pond  |
+|  cast upon 2026-12-05 19:03 by the poet of the reeds   |
 |                                                        |
 +---------------------------------------------------------
 ```
