@@ -1,44 +1,45 @@
-# 🪿 Fortune of the Poetic Goose
+# 🪿 Fortune of the Wise Goose
 
-*Madame Plume, Poet Laureate — of the Rhyming Reeds, mood: poetic — cast on 2026-12-05 19:03*
+*Grandma Feather — Keeper of the Deep Waters, mood: wise — cast on 2026-12-06 19:03*
 
 ```text
 +========================================================+
 |                                                        |
 |       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
-|            T H E   P O E T I C   G O O S E             |
+|              T H E   W I S E   G O O S E               |
 |       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
 |                                                        |
 |                   ~ a fortune from ~                   |
-|              Madame Plume, Poet Laureate               |
-|                  of the Rhyming Reeds                  |
-|                      mood: poetic                      |
+|                    Grandma Feather                     |
+|               Keeper of the Deep Waters                |
+|                       mood: wise                       |
 |                                                        |
-|    "Someone you dismissed holds the key,               |
-|    patient as a reed.                                  |
-|    The door was never really locked —                  |
-|    you were only on the wrong side of it."             |
+|    "You are not behind; you are in the middle.         |
+|    Everything you called a setback                     |
+|    was the reed learning to bend without breaking."    |
 |                                                        |
-|      — Madame Plume, Poet Laureate                     |
+|      — Grandma Feather                                 |
 |                                                        |
 |~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
 |                                                        |
 |                      .----------------.                |
-|                      | hmph. poetry   |                |
-|                      | is honking in  |                |
-|                      | three-four     |                |
-|                      | time.          |                |
+|                      | hmph. wisdom   |                |
+|                      | is free. sass  |                |
+|                      | is at a cost.  |                |
 |                      '--------,-------'                |
 |                                    \                   |
 |                                     \                  |
-|                                    .-^-.               |
-|                                  /  o  \               |
+|                                  ______                |
+|                                 |     |                |
+|                                 |_____|                |
+|                                   .-^-.                |
+|                                  / (O) \               |
 |                                  \   > /               |
-|                                    '---'               |
-|                                        |               |
-|                                        |               |
-|                                        |               |
-|                                        |               |
+|                                   '---'                |
+|                                       |                |
+|                                       |                |
+|                                       |                |
+|                                       |                |
 |                                  ______|               |
 |                                 /      \               |
 |                               /  ____  \               |
@@ -52,9 +53,9 @@
 |                                 (______)               |
 |                                ~ ~ ~ ~ ~               |
 |                                                        |
-|          * hmph. verse first, sass second. *           |
+|* hmph. I have seen this future before. It suits you. * |
 |                                                        |
-|  cast upon 2026-12-05 19:03 by the poet of the reeds   |
+|     cast upon 2026-12-06 19:03 by the deep waters      |
 |                                                        |
 +---------------------------------------------------------
 ```

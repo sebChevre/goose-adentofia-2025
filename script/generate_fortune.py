@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Madame Plume.
+"""generate_fortune.py — a fortune from Grandma Feather.
 
-Madame Plume, Poet Laureate of the Rhyming Reeds, is a fictional
-goose fortune teller in a POETIC mood. Each run picks a random
-rhyming verse, renders it inside an ASCII border (the fortune on
-top, a divider, then a sassy goose underneath), and writes the
-result to ``fortune.md`` in the current directory.
+Grandma Feather, Keeper of the Deep Waters, is a fictional goose
+fortune teller in a WISE mood. Each run picks a random aphorism of
+hard-won wisdom, renders it inside an ASCII border (the fortune on
+top, a divider, then a sassy goose underneath), and writes the result
+to ``fortune.md`` in the current directory.
 
 If ``fortune.md`` already exists, it is moved into the ``old/``
-folder (stamped with the current date and time) and a fresh
-fortune is written in its place.
+folder (stamped with the current date and time) and a fresh fortune
+is written in its place.
 
 Usage:
     python3 generate_fortune.py [seed]
@@ -24,79 +24,79 @@ from datetime import datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Persona (poetic mood)
+# Persona (wise mood)
 # ---------------------------------------------------------------------------
 
-ORACLE_NAME = "Madame Plume, Poet Laureate"
-ORACLE_TITLE = "of the Rhyming Reeds"
-MOOD = "poetic"
+ORACLE_NAME = "Grandma Feather"
+ORACLE_TITLE = "Keeper of the Deep Waters"
+MOOD = "wise"
 
-# Rhyming verses, one per line. Slightly sassy, mostly sincere.
+# Wise aphorisms, three lines each. Earned, not ornamental; a pinch
+# of sass because even wisdom honks.
 FORTUNES: list[list[str]] = [
     [
-        "The stars have stitched a new design",
-        "around the lettering of your name.",
-        "What you call a mere coincidence —",
-        "they call a promise, not a game.",
+        "You keep asking the lake when the fish will bite.",
+        "The lake answers: feed the water; the fish come.",
+        "Tend what is near; the far will arrive on its own.",
     ],
     [
-        "Gold will come — you've been told;",
-        "it grows the more you give.",
-        "A fortune is not what you hold —",
-        "it's the light you let it live.",
+        "You are not behind; you are in the middle.",
+        "Everything you called a setback",
+        "was the reed learning to bend without breaking.",
     ],
     [
-        "A quarrel turns to gentle laughter",
-        "before the next full moon;",
-        "a book once closed swings wide open —",
-        "walk through it, don't look down.",
+        "The loudest honk on the pond",
+        "belongs to the bird least certain of itself.",
+        "Your quiet, in that company, is worth a fortune.",
     ],
     [
-        "Hold your dreams a little lighter still —",
-        "heavy dreams crack the crystal.",
-        "Walk softly where the willows sway;",
-        "the river does the carrying.",
+        "You fear you have forgotten your way.",
+        "No — you have simply not looked up yet.",
+        "Your head is up; your way is where it points.",
     ],
     [
-        "Someone you dismissed holds the key,",
-        "patient as a reed.",
-        "The door was never really locked —",
-        "you were only on the wrong side of it.",
+        "Do not carry the stone to the water.",
+        "Stand still long enough,",
+        "and the water will rise to meet it.",
     ],
     [
-        "Be kind — it suits you.",
-        "Wear it like a hat.",
-        "The world is full of storms —",
-        "be someone's weather.",
+        "The answer outgrows the question you are asking.",
+        "Make the question small.",
+        "Make the question true.",
     ],
     [
-        "You are not behind — you are in the second act;",
-        "the first was just you learning the lines.",
-        "What you call a stumble,",
-        "the reeds call a figure in the dance.",
+        "You were given a long shadow on purpose.",
+        "It stretches ahead of you",
+        "so you can see how far you have come first.",
+    ],
+    [
+        "Patience is not waiting.",
+        "It is paying attention while you wait.",
+        "The difference is everything.",
     ],
 ]
 
-# The sassy goose, mid-quip. One raised brow, a beak of opinion,
-# folded wings, webbed feet, standing on a little water, with a
-# speech bubble for the uninitiated.
+# The sassy goose: tiny top hat, monocle, folded wings, webbed feet,
+# standing on a little water, with a speech bubble for the uninitiated.
 GOOSE = r"""
       .----------------.
-      | hmph. poetry   |
-      | is honking in  |
-      | three-four     |
-      | time.          |
+      | hmph. wisdom   |
+      | is free. sass  |
+      | is at a cost.  |
       '--------,-------'
                  \
                    \
-                     .-^-.
-                    /  o  \
-                    \   > /
-                     '---'
-                         |
-                         |
-                         |
-                         |
+                   ______
+                  |     |
+                  |_____|
+                    .-^-.
+                   / (O) \
+                   \   > /
+                    '---'
+                       |
+                       |
+                       |
+                       |
                    ______|
                   /      \
                  /  ____  \
@@ -111,7 +111,7 @@ GOOSE = r"""
                  ~ ~ ~ ~ ~
 """.strip("\n")
 
-GOOSE_CAPTION = "* hmph. verse first, sass second. *"
+GOOSE_CAPTION = "* hmph. I have seen this future before. It suits you. *"
 
 # ---------------------------------------------------------------------------
 # Layout
@@ -148,13 +148,13 @@ def _box(content: list[str]) -> str:
     return "\n".join(rows)
 
 
-def build_fortune(poem: list[str], when: str) -> str:
-    """Render the full bordered fortune for one verse."""
+def build_fortune(lines: list[str], when: str) -> str:
+    """Render the full bordered fortune for one aphorism."""
     quote: list[str] = []
-    for i, line in enumerate(poem):
+    for i, line in enumerate(lines):
         if i == 0:
             quote.append(f'"{line}')
-        elif i == len(poem) - 1:
+        elif i == len(lines) - 1:
             quote.append(f'{line}"')
         else:
             quote.append(line)
@@ -162,7 +162,7 @@ def build_fortune(poem: list[str], when: str) -> str:
     content: list[str] = [
         "",
         _center(TITLE_FLOURISH),
-        _center("T H E   P O E T I C   G O O S E"),
+        _center("T H E   W I S E   G O O S E"),
         _center(TITLE_FLOURISH),
         "",
         _center("~ a fortune from ~"),
@@ -191,7 +191,7 @@ def build_fortune(poem: list[str], when: str) -> str:
             "",
             _center(GOOSE_CAPTION),
             "",
-            _center(f"cast upon {when} by the poet of the reeds"),
+            _center(f"cast upon {when} by the deep waters"),
             "",
         ]
     )
@@ -204,11 +204,11 @@ def main() -> None:
 
     now = datetime.now()
     when = now.strftime("%Y-%m-%d %H:%M")
-    poem = random.choice(FORTUNES)
-    box = build_fortune(poem, when)
+    fortune = random.choice(FORTUNES)
+    box = build_fortune(fortune, when)
 
     document = (
-        "# \U0001fABF Fortune of the Poetic Goose\n\n"
+        "# \U0001FABF Fortune of the Wise Goose\n\n"
         f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
         f"mood: {MOOD} — cast on {when}*\n\n"
         f"```text\n{box}\n```\n"
