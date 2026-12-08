@@ -1,61 +1,51 @@
-# 🪿 Fortune of the Wise Goose
+# 🪿 Fortune of the Grumpy Goose
 
-*Grandma Feather — Keeper of the Deep Waters, mood: wise — cast on 2026-12-06 19:03*
+*Grumpina the Third — Keeper of the Grumpy Crystal Ball, mood: grumpy — cast on 2026-12-08 00:17*
 
 ```text
 +========================================================+
 |                                                        |
-|       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
-|              T H E   W I S E   G O O S E               |
-|       *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~       |
+|      *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~      |
+|         F O R T U N E   O F   G R U M P I N A          |
+|      *~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~      |
 |                                                        |
-|                   ~ a fortune from ~                   |
-|                    Grandma Feather                     |
-|               Keeper of the Deep Waters                |
-|                       mood: wise                       |
+|                  ~ the sassy goose ~                   |
+|         ~ keeper of the grumpy crystal ball ~          |
+|                      mood: grumpy                      |
 |                                                        |
-|    "You are not behind; you are in the middle.         |
-|    Everything you called a setback                     |
-|    was the reed learning to bend without breaking."    |
+|     She does not look at you. This is on purpose.      |
 |                                                        |
-|      — Grandma Feather                                 |
+|    "Money is coming. Modest. Not the lottery.          |
+|    Do not ask for more; the ball is smearing           |
+|    and frankly so am I. It is a long day."             |
 |                                                        |
-|~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+|      — Grumpina the Third, who could not care less     |
 |                                                        |
-|                      .----------------.                |
-|                      | hmph. wisdom   |                |
-|                      | is free. sass  |                |
-|                      | is at a cost.  |                |
-|                      '--------,-------'                |
-|                                    \                   |
-|                                     \                  |
-|                                  ______                |
-|                                 |     |                |
-|                                 |_____|                |
-|                                   .-^-.                |
-|                                  / (O) \               |
-|                                  \   > /               |
-|                                   '---'                |
-|                                       |                |
-|                                       |                |
-|                                       |                |
-|                                       |                |
-|                                  ______|               |
-|                                 /      \               |
-|                               /  ____  \               |
-|                              |  |    |  \              |
-|                              |  |    |  |              |
-|                               \  \__/  /               |
-|                                \_______/               |
-|                                    |  |                |
-|                                    |  |                |
-|                                  _|  |_                |
-|                                 (______)               |
-|                                ~ ~ ~ ~ ~               |
+|---------------------------*----------------------------|
 |                                                        |
-|* hmph. I have seen this future before. It suits you. * |
+|                         .----------------.             |
+|                         | hmph. tsk.     |             |
+|                         | read your mind.|             |
+|                         '--------,-------'             |
+|                                        \               |
+|                                         \              |
+|                              .-~~~~~~~-.               |
+|                             / >o<  >o< \               |
+|                             |  |____|  |               |
+|                              \  \__/  /                |
+|                              '-.______.'               |
+|                       ,-------'  '-------,             |
+|                      /     .~~~~~~~.      \            |
+|                     |     |         |     |            |
+|                     |     |         |     |            |
+|                       \     '~~~~~~~'     /            |
+|                         '.___       ___. '             |
+|                              \  \   /  /               |
+|                               --V   V--                |
 |                                                        |
-|     cast upon 2026-12-06 19:03 by the deep waters      |
+|    * hmph. the future is what it is. stop asking. *    |
+|                                                        |
+| cast upon 2026-12-08 00:17 by the grumpy crystal ball  |
 |                                                        |
 +---------------------------------------------------------
 ```

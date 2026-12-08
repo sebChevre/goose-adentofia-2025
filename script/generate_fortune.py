@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Grandma Feather.
+"""generate_fortune.py — a fortune from Grumpina.
 
-Grandma Feather, Keeper of the Deep Waters, is a fictional goose
-fortune teller in a WISE mood. Each run picks a random aphorism of
-hard-won wisdom, renders it inside an ASCII border (the fortune on
-top, a divider, then a sassy goose underneath), and writes the result
+Grumpina the Third, Keeper of the Grumpy Crystal Ball, is a fictional
+goose fortune teller in a deeply GRUMPY mood. Each run picks a random
+sassy pronouncement, renders it inside an ASCII border (the fortune on
+top, a divider, then the sassy goose underneath), and writes the result
 to ``fortune.md`` in the current directory.
 
-If ``fortune.md`` already exists, it is moved into the ``old/``
-folder (stamped with the current date and time) and a fresh fortune
-is written in its place.
+If ``fortune.md`` already exists, it is moved into the ``old/`` folder
+(stamped with the current date and time) and a fresh fortune is written
+in its place.
 
 Usage:
     python3 generate_fortune.py [seed]
@@ -24,94 +24,83 @@ from datetime import datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Persona (wise mood)
+# Persona (grumpy mood)
 # ---------------------------------------------------------------------------
 
-ORACLE_NAME = "Grandma Feather"
-ORACLE_TITLE = "Keeper of the Deep Waters"
-MOOD = "wise"
+ORACLE_NAME = "Grumpina the Third"
+ORACLE_TITLE = "Keeper of the Grumpy Crystal Ball"
+MOOD = "grumpy"
 
-# Wise aphorisms, three lines each. Earned, not ornamental; a pinch
-# of sass because even wisdom honks.
+# Grumpy, sassy pronouncements. Three lines each; delivered like a bill
+# of lading, not a blessing.
 FORTUNES: list[list[str]] = [
     [
-        "You keep asking the lake when the fish will bite.",
-        "The lake answers: feed the water; the fish come.",
-        "Tend what is near; the far will arrive on its own.",
+        "You are asking me the same question again.",
+        "The answer has not changed. Neither has my patience.",
+        "Tsk. Next.",
     ],
     [
-        "You are not behind; you are in the middle.",
-        "Everything you called a setback",
-        "was the reed learning to bend without breaking.",
+        "What you are avoiding will find you.",
+        "It is not a ghost. It is a deadline.",
+        "Both are worse when ignored, so be kind to it.",
     ],
     [
-        "The loudest honk on the pond",
-        "belongs to the bird least certain of itself.",
-        "Your quiet, in that company, is worth a fortune.",
+        "A favor will come from someone who is bad at asking.",
+        "You know who it is. I know who it is.",
+        "Say yes once, so I do not have to say it again.",
     ],
     [
-        "You fear you have forgotten your way.",
-        "No — you have simply not looked up yet.",
-        "Your head is up; your way is where it points.",
+        "Money is coming. Modest. Not the lottery.",
+        "Do not ask for more; the ball is smearing",
+        "and frankly so am I. It is a long day.",
     ],
     [
-        "Do not carry the stone to the water.",
-        "Stand still long enough,",
-        "and the water will rise to meet it.",
+        "Your heart will be warmed by an unexpected kindness.",
+        "It will not last long. I have seen a thousand of them.",
+        "Enjoy it while it is warm. That is all you get.",
     ],
     [
-        "The answer outgrows the question you are asking.",
-        "Make the question small.",
-        "Make the question true.",
+        "You will be right about something today.",
+        "My feathers know before the crystal ball does.",
+        "But you are not saying it. I will find out.",
     ],
     [
-        "You were given a long shadow on purpose.",
-        "It stretches ahead of you",
-        "so you can see how far you have come first.",
+        "The thing you lost is in the last place you look.",
+        "It was there all along, waiting on your pride.",
+        "I am a goose, not a cleaning service. Good luck.",
     ],
     [
-        "Patience is not waiting.",
-        "It is paying attention while you wait.",
-        "The difference is everything.",
+        "The journey you postpone will finally come.",
+        "Bring water. Bring snacks. Bring some dignity.",
+        "I am a goose, but even I have standards.",
     ],
 ]
 
-# The sassy goose: tiny top hat, monocle, folded wings, webbed feet,
-# standing on a little water, with a speech bubble for the uninitiated.
+# The sassy goose, grumpy edition: speech bubble full of attitude,
+# angry eyes, folded wings on hips, webbed feet, done.
 GOOSE = r"""
-      .----------------.
-      | hmph. wisdom   |
-      | is free. sass  |
-      | is at a cost.  |
-      '--------,-------'
-                 \
-                   \
-                   ______
-                  |     |
-                  |_____|
-                    .-^-.
-                   / (O) \
-                   \   > /
-                    '---'
-                       |
-                       |
-                       |
-                       |
-                   ______|
-                  /      \
-                 /  ____  \
-                |  |    |  \
-                |  |    |  |
-                 \  \__/  /
-                  \_______/
-                    |  |
-                    |  |
-                   _|  |_
-                  (______)
-                 ~ ~ ~ ~ ~
+             .----------------.
+             | hmph. tsk.     |
+             | read your mind.|
+             '--------,-------'
+                          \
+                           \
+               .-~~~~~~~-.
+              / >o<  >o< \
+              |  |____|  |
+               \  \__/  /
+                '-.______.'
+           ,-------'  '-------,
+           /     .~~~~~~~.      \
+          |     |         |     |
+          |     |         |     |
+           \     '~~~~~~~'     /
+            '.___       ___. '
+                \  \   /  /
+                --V   V--
 """.strip("\n")
 
-GOOSE_CAPTION = "* hmph. I have seen this future before. It suits you. *"
+GOOSE_CAPTION = "* hmph. the future is what it is. stop asking. *"
 
 # ---------------------------------------------------------------------------
 # Layout
@@ -120,7 +109,7 @@ GOOSE_CAPTION = "* hmph. I have seen this future before. It suits you. *"
 INNER_WIDTH = 56  # columns between the side borders
 QUOTE_INDENT = 4  # left indent for the fortune text
 
-TITLE_FLOURISH = "*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~"
+TITLE_FLOURISH = "*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~"
 
 
 def _center(text: str) -> str:
@@ -129,10 +118,10 @@ def _center(text: str) -> str:
 
 
 def _divider() -> str:
-    """A pond-styled divider line spanning the full inner width."""
+    """A full-width divider line between the fortune and the goose."""
     left = INNER_WIDTH // 2 - 1
     right = INNER_WIDTH - left - 1
-    return "~" * left + "*" + "~" * right
+    return "-" * left + "*" + "-" * right
 
 
 def _box(content: list[str]) -> str:
@@ -149,7 +138,7 @@ def _box(content: list[str]) -> str:
 
 
 def build_fortune(lines: list[str], when: str) -> str:
-    """Render the full bordered fortune for one aphorism."""
+    """Render the full bordered fortune for one pronouncement."""
     quote: list[str] = []
     for i, line in enumerate(lines):
         if i == 0:
@@ -162,20 +151,21 @@ def build_fortune(lines: list[str], when: str) -> str:
     content: list[str] = [
         "",
         _center(TITLE_FLOURISH),
-        _center("T H E   W I S E   G O O S E"),
+        _center("F O R T U N E   O F   G R U M P I N A"),
         _center(TITLE_FLOURISH),
         "",
-        _center("~ a fortune from ~"),
-        _center(ORACLE_NAME),
-        _center(ORACLE_TITLE),
+        _center("~ the sassy goose ~"),
+        _center("~ keeper of the grumpy crystal ball ~"),
         _center(f"mood: {MOOD}"),
+        "",
+        _center("She does not look at you. This is on purpose."),
         "",
     ]
     content.extend(" " * QUOTE_INDENT + line for line in quote)
     content.extend(
         [
             "",
-            " " * (QUOTE_INDENT + 2) + f"— {ORACLE_NAME}",
+            " " * (QUOTE_INDENT + 2) + f"— {ORACLE_NAME}, who could not care less",
             "",
         ]
     )
@@ -191,7 +181,7 @@ def build_fortune(lines: list[str], when: str) -> str:
             "",
             _center(GOOSE_CAPTION),
             "",
-            _center(f"cast upon {when} by the deep waters"),
+            _center(f"cast upon {when} by the grumpy crystal ball"),
             "",
         ]
     )
@@ -208,7 +198,7 @@ def main() -> None:
     box = build_fortune(fortune, when)
 
     document = (
-        "# \U0001FABF Fortune of the Wise Goose\n\n"
+        "# \U0001FABF Fortune of the Grumpy Goose\n\n"
         f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
         f"mood: {MOOD} — cast on {when}*\n\n"
         f"```text\n{box}\n```\n"
