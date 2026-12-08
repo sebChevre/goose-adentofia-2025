@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Grumpina.
+"""generate_fortune.py — a fortune from Pensina.
 
-Grumpina the Third, Keeper of the Grumpy Crystal Ball, is a fictional
-goose fortune teller in a deeply GRUMPY mood. Each run picks a random
-sassy pronouncement, renders it inside an ASCII border (the fortune on
-top, a divider, then the sassy goose underneath), and writes the result
-to ``fortune.md`` in the current directory.
+Pensina the Seventh, Keeper of the Still Crystal Pond, is a fictional
+goose fortune teller in a deeply INTROSPECTIVE mood. Each run picks a
+random reflective (but sassy) pronouncement, renders it inside an ASCII
+border (the fortune on top, a divider, then the sassy goose underneath),
+and writes the result to ``fortune.md`` in the current directory.
 
 If ``fortune.md`` already exists, it is moved into the ``old/`` folder
 (stamped with the current date and time) and a fresh fortune is written
@@ -24,83 +24,100 @@ from datetime import datetime
 from pathlib import Path
 
 # ---------------------------------------------------------------------------
-# Persona (grumpy mood)
+# Persona (introspective mood)
 # ---------------------------------------------------------------------------
 
-ORACLE_NAME = "Grumpina the Third"
-ORACLE_TITLE = "Keeper of the Grumpy Crystal Ball"
-MOOD = "grumpy"
+ORACLE_NAME = "Pensina the Seventh"
+ORACLE_TITLE = "Keeper of the Still Crystal Pond"
+MOOD = "introspective"
 
-# Grumpy, sassy pronouncements. Three lines each; delivered like a bill
-# of lading, not a blessing.
+# Introspective, sassy pronouncements. Three lines each; delivered like a
+# pond stilling, not a sermon.
 FORTUNES: list[list[str]] = [
     [
-        "You are asking me the same question again.",
-        "The answer has not changed. Neither has my patience.",
-        "Tsk. Next.",
+        "You have been carrying other people's opinions",
+        "like a second beak. Put them down.",
+        "They were never yours.",
     ],
     [
-        "What you are avoiding will find you.",
-        "It is not a ghost. It is a deadline.",
-        "Both are worse when ignored, so be kind to it.",
+        "Your mind is a pond with too many reflections.",
+        "Swim until the water stills; what remains",
+        "looking back at you will be the real one.",
     ],
     [
-        "A favor will come from someone who is bad at asking.",
-        "You know who it is. I know who it is.",
-        "Say yes once, so I do not have to say it again.",
+        "Not all quiet is emptiness.",
+        "Some of it is you, finally",
+        "listening to yourself.",
     ],
     [
-        "Money is coming. Modest. Not the lottery.",
-        "Do not ask for more; the ball is smearing",
-        "and frankly so am I. It is a long day.",
+        "You are not behind. You are a goose:",
+        "your timing is your own,",
+        "and so is your honk.",
     ],
     [
-        "Your heart will be warmed by an unexpected kindness.",
-        "It will not last long. I have seen a thousand of them.",
-        "Enjoy it while it is warm. That is all you get.",
+        "Ask yourself the question you keep avoiding.",
+        "You already know the answer;",
+        "you simply didn't like it.",
     ],
     [
-        "You will be right about something today.",
-        "My feathers know before the crystal ball does.",
-        "But you are not saying it. I will find out.",
+        "In a few weeks you will wonder",
+        "why you worried about this.",
+        "Be like the goose: it has seen this before.",
     ],
     [
-        "The thing you lost is in the last place you look.",
-        "It was there all along, waiting on your pride.",
-        "I am a goose, not a cleaning service. Good luck.",
+        "The noise in your head is not your voice.",
+        "It is the crowd. Go inside",
+        "for a while.",
     ],
     [
-        "The journey you postpone will finally come.",
-        "Bring water. Bring snacks. Bring some dignity.",
-        "I am a goose, but even I have standards.",
+        "The road you fear to walk",
+        "has been walking you all along.",
+        "Stop hiding from it.",
+    ],
+    [
+        "A part of you already knows what to do.",
+        "The other part wants a snack and a nap.",
+        "Both are valid.",
     ],
 ]
 
-# The sassy goose, grumpy edition: speech bubble full of attitude,
-# angry eyes, folded wings on hips, webbed feet, done.
+# The sassy goose, introspective edition: eyes closed in contemplation,
+# one brow raised with attitude, a thought bubble doing the thinking,
+# webbed feet planted firmly on the answer.
 GOOSE = r"""
-             .----------------.
-             | hmph. tsk.     |
-             | read your mind.|
-             '--------,-------'
-                          \
-                           \
-               .-~~~~~~~-.
-              / >o<  >o< \
-              |  |____|  |
-               \  \__/  /
-                '-.______.'
-           ,-------'  '-------,
-           /     .~~~~~~~.      \
-          |     |         |     |
-          |     |         |     |
-           \     '~~~~~~~'     /
-            '.___       ___. '
-                \  \   /  /
-                --V   V--
+         .--------------.
+         |  hmph.       |
+         |  pondering.. |
+         '-------,------'
+                \
+                 \
+                  \
+                     ~
+                   .-~~~~~~-.
+                  /  __      \
+                 (  --   -    )
+                  \    /\    /
+                   \   \/    /
+                    '-.___.-'
+                      |  |
+                      |  |
+                .-----|  |----.
+               /              \
+              /                \
+             /                  \
+            |                    |
+             \                  /
+              \                /
+               \              /
+                '-.________.-'
+                   |      |
+                   |      |
+                  _|      |_
+                 /__\    /__\
+                /____\__/____\
 """.strip("\n")
 
-GOOSE_CAPTION = "* hmph. the future is what it is. stop asking. *"
+GOOSE_CAPTION = "* hmph. the future is a pond. stop shouting into it. *"
 
 # ---------------------------------------------------------------------------
 # Layout
@@ -127,7 +144,7 @@ def _divider() -> str:
 def _box(content: list[str]) -> str:
     """Wrap content lines in an ASCII border."""
     top = "+" + "=" * INNER_WIDTH + "+"
-    bottom = "+" + "-" * INNER_WIDTH + "-"
+    bottom = "+" + "-" * INNER_WIDTH + "+"
     rows = [top]
     for line in content:
         if len(line) > INNER_WIDTH:
@@ -151,21 +168,21 @@ def build_fortune(lines: list[str], when: str) -> str:
     content: list[str] = [
         "",
         _center(TITLE_FLOURISH),
-        _center("F O R T U N E   O F   G R U M P I N A"),
+        _center("F O R T U N E   O F   P E N S I N A"),
         _center(TITLE_FLOURISH),
         "",
         _center("~ the sassy goose ~"),
-        _center("~ keeper of the grumpy crystal ball ~"),
+        _center("~ keeper of the still crystal pond ~"),
         _center(f"mood: {MOOD}"),
         "",
-        _center("She does not look at you. This is on purpose."),
+        _center("She is looking inward. This is on purpose."),
         "",
     ]
     content.extend(" " * QUOTE_INDENT + line for line in quote)
     content.extend(
         [
             "",
-            " " * (QUOTE_INDENT + 2) + f"— {ORACLE_NAME}, who could not care less",
+            " " * (QUOTE_INDENT + 2) + f"— {ORACLE_NAME}, still thinking",
             "",
         ]
     )
@@ -181,7 +198,7 @@ def build_fortune(lines: list[str], when: str) -> str:
             "",
             _center(GOOSE_CAPTION),
             "",
-            _center(f"cast upon {when} by the grumpy crystal ball"),
+            _center(f"cast upon {when} by the still crystal pond"),
             "",
         ]
     )
@@ -198,7 +215,7 @@ def main() -> None:
     box = build_fortune(fortune, when)
 
     document = (
-        "# \U0001FABF Fortune of the Grumpy Goose\n\n"
+        "# \U0001FABF Fortune of the Introspective Goose\n\n"
         f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
         f"mood: {MOOD} — cast on {when}*\n\n"
         f"```text\n{box}\n```\n"
