@@ -1,15 +1,20 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from Pensina.
+"""generate_fortune.py — a fortune from an introspective fortune teller.
 
 Pensina the Seventh, Keeper of the Still Crystal Pond, is a fictional
 goose fortune teller in a deeply INTROSPECTIVE mood. Each run picks a
-random reflective (but sassy) pronouncement, renders it inside an ASCII
-border (the fortune on top, a divider, then the sassy goose underneath),
-and writes the result to ``fortune.md`` in the current directory.
+random introspective (but sassy) pronouncement and renders it inside an
+ASCII border:
 
-If ``fortune.md`` already exists, it is moved into the ``old/`` folder
-(stamped with the current date and time) and a fresh fortune is written
-in its place.
+    +============================================+
+    |            the fortune (on top)            |
+    |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
+    |                 a sassy goose              |
+    +--------------------------------------------+
+
+The result is written to ``fortune.md`` in the current directory. If a
+``fortune.md`` already exists there, it is first moved into an ``old/``
+folder (timestamped) and a fresh fortune is written in its place.
 
 Usage:
     python3 generate_fortune.py [seed]
@@ -20,6 +25,7 @@ from __future__ import annotations
 import random
 import shutil
 import sys
+import textwrap
 from datetime import datetime
 from pathlib import Path
 
@@ -31,102 +37,74 @@ ORACLE_NAME = "Pensina the Seventh"
 ORACLE_TITLE = "Keeper of the Still Crystal Pond"
 MOOD = "introspective"
 
-# Introspective, sassy pronouncements. Three lines each; delivered like a
-# pond stilling, not a sermon.
-FORTUNES: list[list[str]] = [
-    [
-        "You have been carrying other people's opinions",
-        "like a second beak. Put them down.",
-        "They were never yours.",
-    ],
-    [
-        "Your mind is a pond with too many reflections.",
-        "Swim until the water stills; what remains",
-        "looking back at you will be the real one.",
-    ],
-    [
-        "Not all quiet is emptiness.",
-        "Some of it is you, finally",
-        "listening to yourself.",
-    ],
-    [
-        "You are not behind. You are a goose:",
-        "your timing is your own,",
-        "and so is your honk.",
-    ],
-    [
-        "Ask yourself the question you keep avoiding.",
-        "You already know the answer;",
-        "you simply didn't like it.",
-    ],
-    [
-        "In a few weeks you will wonder",
-        "why you worried about this.",
-        "Be like the goose: it has seen this before.",
-    ],
-    [
-        "The noise in your head is not your voice.",
-        "It is the crowd. Go inside",
-        "for a while.",
-    ],
-    [
-        "The road you fear to walk",
-        "has been walking you all along.",
-        "Stop hiding from it.",
-    ],
-    [
-        "A part of you already knows what to do.",
-        "The other part wants a snack and a nap.",
-        "Both are valid.",
-    ],
+# Introspective, sassy pronouncements. Each is a short reflective piece,
+# delivered like a pond stilling — not a sermon.
+FORTUNES: list[str] = [
+    "You have been rehearsing the same argument with a mirror.\n"
+    "The mirror is bored. Be kinder to your own reflection.",
+    "The answer you keep circling is not locked away.\n"
+    "It is watching you from the other side of the glass.",
+    "A part of you has already left.\n"
+    "The rest of you is still packing.\n"
+    "Both are allowed to be slow.",
+    "You call it hesitation. It is actually listening.\n"
+    "Keep listening — the noise will tire first.",
+    "The question is not the door. The question is the window.\n"
+    "Stop knocking. Start looking.",
+    "In a year you will find this worry was a draft,\n"
+    "not the final copy. File it accordingly.",
+    "Your inner critic has strong opinions about your posture.\n"
+    "Show it the pond. It will drown them.",
+    "You are not behind schedule. You are a goose:\n"
+    "your timing is your own, and so is your honk.",
 ]
 
-# The sassy goose, introspective edition: eyes closed in contemplation,
-# one brow raised with attitude, a thought bubble doing the thinking,
-# webbed feet planted firmly on the answer.
-GOOSE = r"""
-         .--------------.
-         |  hmph.       |
-         |  pondering.. |
-         '-------,------'
-                \
-                 \
-                  \
-                     ~
-                   .-~~~~~~-.
-                  /  __      \
-                 (  --   -    )
-                  \    /\    /
-                   \   \/    /
-                    '-.___.-'
-                      |  |
-                      |  |
-                .-----|  |----.
-               /              \
-              /                \
-             /                  \
-            |                    |
-             \                  /
-              \                /
-               \              /
-                '-.________.-'
-                   |      |
-                   |      |
-                  _|      |_
-                 /__\    /__\
-                /____\__/____\
-""".strip("\n")
+# Sassy one-liners the goose mutters from beneath the fortune.
+CAPTIONS: list[str] = [
+    "hmph. the future can wait in line like everyone else.",
+    "I have read ten thousand reflections. Yours is still the most dramatic.",
+    "the pond does not rush. neither, today, should you.",
+    "stop asking me. I ask myself, and I get 'hmph' back too.",
+    "inward, dear one. the answer is in. it is also annoyed.",
+]
 
-GOOSE_CAPTION = "* hmph. the future is a pond. stop shouting into it. *"
+# The sassy goose, introspective edition:
+# stern brows over narrowed eyes, flat beak, folded wing,
+# a thought bubble doing the thinking, and one leg bent
+# out of pure attitude.
+GOOSE = r"""
+                    .---------.
+                   /   hmph.   \
+                   |   inward? |
+                    '---------'
+                     ~
+               .-----------.
+              |  \     /  |
+              |  o     o  |
+               \    --   /
+                '-......-'
+                  |  |
+                  |  |
+           .-----------------.
+          /                 \
+         |     .--------.    |
+        |    /            \   |
+        |    '------------'   |
+         |                    |
+          \                  /
+           '-~~~~~~~~~~~~~~~-'
+              |           |
+              |            \
+              |             \
+             (____)        (______)
+""".strip("\n")
 
 # ---------------------------------------------------------------------------
 # Layout
 # ---------------------------------------------------------------------------
 
-INNER_WIDTH = 56  # columns between the side borders
-QUOTE_INDENT = 4  # left indent for the fortune text
-
-TITLE_FLOURISH = "*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~"
+INNER_WIDTH = 60  # columns between the side borders
+FLOURI = "*~" * 30  # exactly INNER_WIDTH characters
 
 
 def _center(text: str) -> str:
@@ -135,10 +113,10 @@ def _center(text: str) -> str:
 
 
 def _divider() -> str:
-    """A full-width divider line between the fortune and the goose."""
+    """Divider line between the fortune (above) and the goose (below)."""
     left = INNER_WIDTH // 2 - 1
     right = INNER_WIDTH - left - 1
-    return "-" * left + "*" + "-" * right
+    return "~" * left + "*" + "~" * right
 
 
 def _box(content: list[str]) -> str:
@@ -154,51 +132,48 @@ def _box(content: list[str]) -> str:
     return "\n".join(rows)
 
 
-def build_fortune(lines: list[str], when: str) -> str:
+def build_fortune(text: str, caption: str, when: str) -> str:
     """Render the full bordered fortune for one pronouncement."""
-    quote: list[str] = []
-    for i, line in enumerate(lines):
-        if i == 0:
-            quote.append(f'"{line}')
-        elif i == len(lines) - 1:
-            quote.append(f'{line}"')
-        else:
-            quote.append(line)
-
     content: list[str] = [
         "",
-        _center(TITLE_FLOURISH),
-        _center("F O R T U N E   O F   P E N S I N A"),
-        _center(TITLE_FLOURISH),
+        _center(FLOURI),
+        _center("T H E   F O R T U N E"),
+        _center(FLOURI),
         "",
-        _center("~ the sassy goose ~"),
-        _center("~ keeper of the still crystal pond ~"),
+        _center("~ a reading from ~"),
+        _center(f"{ORACLE_NAME}"),
+        _center(f"~ {ORACLE_TITLE} ~"),
         _center(f"mood: {MOOD}"),
         "",
-        _center("She is looking inward. This is on purpose."),
-        "",
     ]
-    content.extend(" " * QUOTE_INDENT + line for line in quote)
+
+    # The fortune, wrapped to fit the border, in quotes, indented from
+    # the left (4 spaces + room for the quotes).
+    lines = textwrap.wrap(text, width=INNER_WIDTH - 10)
+    for i, line in enumerate(lines):
+        prefix = '" ' if i == 0 else "   "
+        suffix = ' "' if i == len(lines) - 1 else ""
+        content.append(" " * 4 + prefix + line + suffix)
+
     content.extend(
         [
             "",
-            " " * (QUOTE_INDENT + 2) + f"— {ORACLE_NAME}, still thinking",
+            _center(f"~ {ORACLE_NAME}, still thinking ~"),
+            "",
+            # Divider between the fortune (above) and the goose (below).
+            _center(_divider()),
             "",
         ]
     )
-
-    # Divider between the fortune (above) and the sassy goose (below).
-    content.append(_center(_divider()))
-    content.append("")
 
     # The sassy goose, below the divider.
     content.extend(_center(line) for line in GOOSE.splitlines())
     content.extend(
         [
             "",
-            _center(GOOSE_CAPTION),
+            _center(f"* {caption} *"),
             "",
-            _center(f"cast upon {when} by the still crystal pond"),
+            _center(f"cast on {when} by the still crystal pond"),
             "",
         ]
     )
@@ -211,8 +186,10 @@ def main() -> None:
 
     now = datetime.now()
     when = now.strftime("%Y-%m-%d %H:%M")
-    fortune = random.choice(FORTUNES)
-    box = build_fortune(fortune, when)
+
+    box = build_fortune(
+        random.choice(FORTUNES), random.choice(CAPTIONS), when
+    )
 
     document = (
         "# \U0001FABF Fortune of the Introspective Goose\n\n"
