@@ -1,54 +1,37 @@
-# 🪿 Fortune of the Introspective Goose
+# Fortune of the Wise
 
-*Pensina the Seventh — Keeper of the Still Crystal Pond, mood: introspective — cast on 2026-12-10 01:16*
+*Consulted Madame Feathers on 2026-12-11 04:05 - mood: wise (a little sassy).*
 
-```text
-+============================================================+
-|                                                            |
-|*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~|
-|                   T H E   F O R T U N E                    |
-|*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~|
-|                                                            |
-|                     ~ a reading from ~                     |
-|                    Pensina the Seventh                     |
-|            ~ Keeper of the Still Crystal Pond ~            |
-|                    mood: introspective                     |
-|                                                            |
-|    " The question is not the door. The question is the     |
-|       window. Stop knocking. Start looking. "              |
-|                                                            |
-|          ~ Pensina the Seventh, still thinking ~           |
-|                                                            |
-|~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
-|                                                            |
-|                                  .---------.               |
-|                                 /   hmph.   \              |
-|                                 |   inward? |              |
-|                                  '---------'               |
-|                                        ~                   |
-|                               .-----------.                |
-|                              |  \     /  |                 |
-|                              |  o     o  |                 |
-|                                \    --   /                 |
-|                                 '-......-'                 |
-|                                     |  |                   |
-|                                     |  |                   |
-|                          .-----------------.               |
-|                         /                 \                |
-|                        |     .--------.    |               |
-|                      |    /            \   |               |
-|                      |    '------------'   |               |
-|                       |                    |               |
-|                         \                  /               |
-|                          '-~~~~~~~~~~~~~~~-'               |
-|                              |           |                 |
-|                              |            \                |
-|                             |             \                |
-|                         (____)        (______)             |
-|                                                            |
-| * hmph. the future can wait in line like everyone else. *  |
-|                                                            |
-|     cast on 2026-12-10 01:16 by the still crystal pond     |
-|                                                            |
-+------------------------------------------------------------+
+```
++--------------------------------------------------------+
+|                                                        |
+|      *  F O R T U N E   O F   T H E   W I S E  *       |
+|                                                        |
+| told by Madame Feathers | mood: wise (a little sassy)  |
+|                                                        |
+|      "Your next great idea will arrive precisely       |
+|              while you are ignoring it."               |
+|                                                        |
+|*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~*~|
+|                                                        |
+|                      .--..--.       "hmph.             |
+|                     / o    - \      You're             |
+|                    |    __   |     welcome."           |
+|                     \  '--' /                          |
+|                      '-.__.'                           |
+|                        |  |                            |
+|                        |  |                            |
+|                 .------'  '------.                     |
+|                /    .--------.    \                    |
+|               |     '--------'     |                   |
+|                \    .--------.    /                    |
+|                 '-..__________..-'                     |
+|                    \  /    \  /                        |
+|                     \/      \/                         |
+|                     | |    | |                         |
+|                     '-'    '-'                         |
+|                                                        |
+|          "hmph. You're welcome." - the goose           |
+|                                                        |
++--------------------------------------------------------+
 ```

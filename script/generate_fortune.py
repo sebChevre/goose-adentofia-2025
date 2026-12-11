@@ -1,220 +1,156 @@
 #!/usr/bin/env python3
-"""generate_fortune.py — a fortune from an introspective fortune teller.
+"""Generate a fortune from Madame Feathers, a fictional fortune
+teller in a wise mood, and save it as ASCII art to fortune.md.
 
-Pensina the Seventh, Keeper of the Still Crystal Pond, is a fictional
-goose fortune teller in a deeply INTROSPECTIVE mood. Each run picks a
-random introspective (but sassy) pronouncement and renders it inside an
-ASCII border:
+Layout (inside an ASCII border):
+  - the fortune text (top)
+  - a decorative divider
+  - a sassy goose in ASCII art (bottom)
 
-    +============================================+
-    |            the fortune (on top)            |
-    |  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~|
-    |                 a sassy goose              |
-    +--------------------------------------------+
-
-The result is written to ``fortune.md`` in the current directory. If a
-``fortune.md`` already exists there, it is first moved into an ``old/``
-folder (timestamped) and a fresh fortune is written in its place.
-
-Usage:
-    python3 generate_fortune.py [seed]
+If fortune.md already exists in the current directory, it is moved
+into ./old/ (with a timestamp) before the new file is written.
 """
 
 from __future__ import annotations
 
 import random
 import shutil
-import sys
 import textwrap
 from datetime import datetime
 from pathlib import Path
 
-# ---------------------------------------------------------------------------
-# Persona (introspective mood)
-# ---------------------------------------------------------------------------
+FORTUNE_TELLER = "Madame Feathers"
+MOOD = "wise (a little sassy)"
+INNER_WIDTH = 56
 
-ORACLE_NAME = "Pensina the Seventh"
-ORACLE_TITLE = "Keeper of the Still Crystal Pond"
-MOOD = "introspective"
-
-# Introspective, sassy pronouncements. Each is a short reflective piece,
-# delivered like a pond stilling — not a sermon.
-FORTUNES: list[str] = [
-    "You have been rehearsing the same argument with a mirror.\n"
-    "The mirror is bored. Be kinder to your own reflection.",
-    "The answer you keep circling is not locked away.\n"
-    "It is watching you from the other side of the glass.",
-    "A part of you has already left.\n"
-    "The rest of you is still packing.\n"
-    "Both are allowed to be slow.",
-    "You call it hesitation. It is actually listening.\n"
-    "Keep listening — the noise will tire first.",
-    "The question is not the door. The question is the window.\n"
-    "Stop knocking. Start looking.",
-    "In a year you will find this worry was a draft,\n"
-    "not the final copy. File it accordingly.",
-    "Your inner critic has strong opinions about your posture.\n"
-    "Show it the pond. It will drown them.",
-    "You are not behind schedule. You are a goose:\n"
-    "your timing is your own, and so is your honk.",
+FORTUNES = [
+    "Patience is a virtue, and today the universe has been ordered to deliver a surplus.",
+    "A door you once slammed shut will creak open again. Do not peek through it before your coffee.",
+    "The pond reflects what you bring to it. Bring kindness, not breadcrumbs.",
+    "Your next great idea will arrive precisely while you are ignoring it.",
+    "Someone is thinking of you fondly today. It is almost certainly not who you hope.",
+    "The stars whisper: hydrate, for the moon has opinions about your posture.",
+    "What you seek is closer than the goose that has already judged you.",
+    "Tomorrow's worries do not pay your rent, but today gladly accepts your attention.",
+    "Walk a little slower; the world is busy rearranging itself in your favor.",
+    "Hmmmph. (That was the goose. You will understand later. You always do.)",
 ]
 
-# Sassy one-liners the goose mutters from beneath the fortune.
-CAPTIONS: list[str] = [
-    "hmph. the future can wait in line like everyone else.",
-    "I have read ten thousand reflections. Yours is still the most dramatic.",
-    "the pond does not rush. neither, today, should you.",
-    "stop asking me. I ask myself, and I get 'hmph' back too.",
-    "inward, dear one. the answer is in. it is also annoyed.",
-]
+_GOOSE = r"""
+            .--..--.       "hmph.
+           / o    - \      You're
+          |    __   |     welcome."
+           \  '--' /
+            '-.__.'
+              |  |
+              |  |
+       .------'  '------.
+      /    .--------.    \
+     |     '--------'     |
+      \    .--------.    /
+       '-..__________..-'
+          \  /    \  /
+           \/      \/
+           | |    | |
+           '-'    '-'
+"""
 
-# The sassy goose, introspective edition:
-# stern brows over narrowed eyes, flat beak, folded wing,
-# a thought bubble doing the thinking, and one leg bent
-# out of pure attitude.
-GOOSE = r"""
-                    .---------.
-                   /   hmph.   \
-                   |   inward? |
-                    '---------'
-                     ~
-               .-----------.
-              |  \     /  |
-              |  o     o  |
-               \    --   /
-                '-......-'
-                  |  |
-                  |  |
-           .-----------------.
-          /                 \
-         |     .--------.    |
-        |    /            \   |
-        |    '------------'   |
-         |                    |
-          \                  /
-           '-~~~~~~~~~~~~~~~-'
-              |           |
-              |            \
-              |             \
-             (____)        (______)
-""".strip("\n")
-
-# ---------------------------------------------------------------------------
-# Layout
-# ---------------------------------------------------------------------------
-
-INNER_WIDTH = 60  # columns between the side borders
-FLOURI = "*~" * 30  # exactly INNER_WIDTH characters
+SASSY_GOOSE = [line.rstrip() for line in _GOOSE.strip("\n").splitlines()]
 
 
-def _center(text: str) -> str:
-    """Center a line within the inner width (truncating if too long)."""
-    return text.center(INNER_WIDTH)[:INNER_WIDTH]
+def _fortune_lines(fortune: str) -> list[str]:
+    """Wrap the fortune in quotes for display."""
+    wrapped = textwrap.wrap(fortune, width=46)
+    out = []
+    last = len(wrapped) - 1
+    for i, chunk in enumerate(wrapped):
+        if len(wrapped) == 1:
+            out.append(f'"{chunk}"')
+        elif i == 0:
+            out.append(f'"{chunk}')
+        elif i == last:
+            out.append(f'{chunk}"')
+        else:
+            out.append(chunk)
+    return out
 
 
-def _divider() -> str:
-    """Divider line between the fortune (above) and the goose (below)."""
-    left = INNER_WIDTH // 2 - 1
-    right = INNER_WIDTH - left - 1
-    return "~" * left + "*" + "~" * right
+def _group_block(lines: list[str], justify: str = "left") -> list[str]:
+    """Normalize a group of art lines to a fixed width.
+
+    Keeping every line of a group the same width preserves the
+    relative alignment of the ASCII art when the group is later
+    centered inside the border.
+    """
+    width = max(len(line) for line in lines)
+    if justify == "center":
+        return [line.center(width) for line in lines]
+    return [line.ljust(width) for line in lines]
 
 
-def _box(content: list[str]) -> str:
-    """Wrap content lines in an ASCII border."""
-    top = "+" + "=" * INNER_WIDTH + "+"
-    bottom = "+" + "-" * INNER_WIDTH + "+"
-    rows = [top]
-    for line in content:
-        if len(line) > INNER_WIDTH:
-            raise ValueError(f"line wider than the border: {line!r}")
-        rows.append("|" + line.ljust(INNER_WIDTH) + "|")
-    rows.append(bottom)
-    return "\n".join(rows)
-
-
-def build_fortune(text: str, caption: str, when: str) -> str:
-    """Render the full bordered fortune for one pronouncement."""
-    content: list[str] = [
+def build_fortune_art(fortune: str) -> str:
+    """Assemble the bordered ASCII-art fortune block."""
+    divider = "*~" * (INNER_WIDTH // 2)
+    lines = [
         "",
-        _center(FLOURI),
-        _center("T H E   F O R T U N E"),
-        _center(FLOURI),
+        "*  F O R T U N E   O F   T H E   W I S E  *",
         "",
-        _center("~ a reading from ~"),
-        _center(f"{ORACLE_NAME}"),
-        _center(f"~ {ORACLE_TITLE} ~"),
-        _center(f"mood: {MOOD}"),
+        f"told by {FORTUNE_TELLER} | mood: {MOOD}",
         "",
     ]
+    lines += _group_block(_fortune_lines(fortune), justify="center")
+    lines += ["", divider, ""]
+    lines += _group_block(SASSY_GOOSE)
+    lines += ["", '"hmph. You\'re welcome." - the goose', ""]
 
-    # The fortune, wrapped to fit the border, in quotes, indented from
-    # the left (4 spaces + room for the quotes).
-    lines = textwrap.wrap(text, width=INNER_WIDTH - 10)
-    for i, line in enumerate(lines):
-        prefix = '" ' if i == 0 else "   "
-        suffix = ' "' if i == len(lines) - 1 else ""
-        content.append(" " * 4 + prefix + line + suffix)
-
-    content.extend(
-        [
-            "",
-            _center(f"~ {ORACLE_NAME}, still thinking ~"),
-            "",
-            # Divider between the fortune (above) and the goose (below).
-            _center(_divider()),
-            "",
-        ]
-    )
-
-    # The sassy goose, below the divider.
-    content.extend(_center(line) for line in GOOSE.splitlines())
-    content.extend(
-        [
-            "",
-            _center(f"* {caption} *"),
-            "",
-            _center(f"cast on {when} by the still crystal pond"),
-            "",
-        ]
-    )
-    return _box(content)
+    width = max(INNER_WIDTH, max(len(line) for line in lines))
+    border = "+" + "-" * width + "+"
+    framed = [border]
+    framed += ["|" + line.center(width) + "|" for line in lines]
+    framed.append(border)
+    return "\n".join(framed)
 
 
-def main() -> None:
-    if len(sys.argv) > 1:
-        random.seed(int(sys.argv[1]))
+def archive_if_exists(target: Path) -> "Path | None":
+    """Move target into ./old/ with a timestamp if it exists."""
+    if not target.exists():
+        return None
+    old_dir = target.parent / "old"
+    old_dir.mkdir(exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    dest = old_dir / f"fortune-{stamp}.md"
+    n = 1
+    while dest.exists():
+        dest = old_dir / f"fortune-{stamp}-{n}.md"
+        n += 1
+    shutil.move(str(target), str(dest))
+    return dest
 
+
+def main() -> int:
     now = datetime.now()
-    when = now.strftime("%Y-%m-%d %H:%M")
+    fortune = random.choice(FORTUNES)
+    art = build_fortune_art(fortune)
 
-    box = build_fortune(
-        random.choice(FORTUNES), random.choice(CAPTIONS), when
+    markdown = (
+        "# Fortune of the Wise\n\n"
+        f"*Consulted {FORTUNE_TELLER} on {now:%Y-%m-%d %H:%M} "
+        f"- mood: {MOOD}.*\n\n"
+        "```\n"
+        f"{art}\n"
+        "```\n"
     )
 
-    document = (
-        "# \U0001FABF Fortune of the Introspective Goose\n\n"
-        f"*{ORACLE_NAME} — {ORACLE_TITLE}, "
-        f"mood: {MOOD} — cast on {when}*\n\n"
-        f"```text\n{box}\n```\n"
-    )
+    target = Path.cwd() / "fortune.md"
+    archived = archive_if_exists(target)
+    if archived:
+        print(f"Moved existing fortune to {archived}")
 
-    out = Path("fortune.md")
-    if out.exists():
-        old_dir = Path("old")
-        old_dir.mkdir(exist_ok=True)
-        stamp = now.strftime("%Y%m%d_%H%M%S")
-        dest = old_dir / f"fortune_{stamp}.md"
-        n = 1
-        while dest.exists():
-            n += 1
-            dest = old_dir / f"fortune_{stamp}_{n}.md"
-        shutil.move(str(out), str(dest))
-        print(f"existing {out} moved to {dest}")
-
-    out.write_text(document, encoding="utf-8")
-    print(f"fortune written to {out}\n")
-    print(box)
+    target.write_text(markdown, encoding="utf-8")
+    print(markdown)
+    print(f"Fortune written to {target}")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())
