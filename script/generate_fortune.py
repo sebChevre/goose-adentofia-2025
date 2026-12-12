@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
-"""Generate a fortune from Madame Feathers, a fictional fortune
-teller in a wise mood, and save it as ASCII art to fortune.md.
+"""Generate a fortune from Madame Gander, a fictional fortune teller
+in a grumpy mood.
 
-Layout (inside an ASCII border):
-  - the fortune text (top)
-  - a decorative divider
-  - a sassy goose in ASCII art (bottom)
-
-If fortune.md already exists in the current directory, it is moved
-into ./old/ (with a timestamp) before the new file is written.
+The output is a visually appealing ASCII-art fortune (title, grumpy
+fortune text, a divider, and a sassy honking goose) inside an ASCII
+border, written to fortune.md in the current directory. If fortune.md
+already exists, it is moved into ./old/ (with a timestamp) before the
+new file is created.
 """
 
 from __future__ import annotations
@@ -19,99 +17,119 @@ import textwrap
 from datetime import datetime
 from pathlib import Path
 
-FORTUNE_TELLER = "Madame Feathers"
-MOOD = "wise (a little sassy)"
-INNER_WIDTH = 56
+FORTUNE_TELLER = "Madame Gander"
+MOOD = "grumpy"
+INNER_WIDTH = 50  # inner width of the ASCII border box
 
 FORTUNES = [
-    "Patience is a virtue, and today the universe has been ordered to deliver a surplus.",
-    "A door you once slammed shut will creak open again. Do not peek through it before your coffee.",
-    "The pond reflects what you bring to it. Bring kindness, not breadcrumbs.",
-    "Your next great idea will arrive precisely while you are ignoring it.",
-    "Someone is thinking of you fondly today. It is almost certainly not who you hope.",
-    "The stars whisper: hydrate, for the moon has opinions about your posture.",
-    "What you seek is closer than the goose that has already judged you.",
-    "Tomorrow's worries do not pay your rent, but today gladly accepts your attention.",
-    "Walk a little slower; the world is busy rearranging itself in your favor.",
-    "Hmmmph. (That was the goose. You will understand later. You always do.)",
+    "Fine. FINE. I will do it. Your future is foggy, which is convenient, "
+    "because I am too grumpy to read it properly. Someone you trust will "
+    "betray you. An opportunity comes from the southeast. You will eat too "
+    "many oysters. Do not ask me to repeat this.",
+    "Oh, wonderful, another one. Listen closely: a tall stranger in a blue "
+    "hat will bring you mild trouble. Money found is not money kept. And "
+    "yes, your cat has been plotting against you for months. I did not make "
+    "this up; I am merely the messenger. And the messenger is annoyed.",
+    "I am not getting up, but since you are standing there: a journey you "
+    "planned for spring will be delayed. A buried secret will come to light. "
+    "A gift you did not order arrives on a Tuesday. You are welcome. Do not "
+    "mention this.",
+    "Last one today, and I am billing you in honks. You will meet someone "
+    "with your name. An old argument will resurface. Read everything before "
+    "you sign it. Now leave my pond, please.",
+    "I did NOT wake up for this. But: a small betrayal is hidden inside a "
+    "large favor. Wear something other than yellow; the universe is running "
+    "low. And when a goose stares at you, it is thinking of you. It is "
+    "always thinking of you. It is me. I am always thinking of you. Move along.",
 ]
 
-_GOOSE = r"""
-            .--..--.       "hmph.
-           / o    - \      You're
-          |    __   |     welcome."
-           \  '--' /
-            '-.__.'
-              |  |
-              |  |
-       .------'  '------.
-      /    .--------.    \
-     |     '--------'     |
-      \    .--------.    /
-       '-..__________..-'
-          \  /    \  /
-           \/      \/
-           | |    | |
-           '-'    '-'
-"""
+SIGNATURES = [
+    "- Madame Gander (that's the last one today)",
+    "- Old Gander. Knocking on the door does not work.",
+    "- Madame Gander. The tea is cold. So am I.",
+    "- Gander the Grumpy. Honk if you understand.",
+]
 
-SASSY_GOOSE = [line.rstrip() for line in _GOOSE.strip("\n").splitlines()]
+CLOSERS = [
+    "Now get out of my pond.",
+    "I am going back to sleep.",
+    "Do not test me.",
+    "HNNK.",
+]
+
+GOOSE = r"""
+               HNNK!
+              /
+             /
+      \__  __/
+     .-'    '-.
+    ( o    o )
+     \   __   /
+       \  V  /
+         \__/
+         |  |
+         |  |
+         |  |
+       /~~~~~~\
+      /  ~~~~~~  \
+     / ~~~~~~~~~~ \
+      \ ~~~~~~~ /
+       \______/
+         |  |
+         |  |
+        _|  |_
+       (__)  (__)
+"""
 
 
 def _fortune_lines(fortune: str) -> list[str]:
-    """Wrap the fortune in quotes for display."""
-    wrapped = textwrap.wrap(fortune, width=46)
-    out = []
-    last = len(wrapped) - 1
-    for i, chunk in enumerate(wrapped):
-        if len(wrapped) == 1:
-            out.append(f'"{chunk}"')
-        elif i == 0:
-            out.append(f'"{chunk}')
-        elif i == last:
-            out.append(f'{chunk}"')
-        else:
-            out.append(chunk)
+    """Wrap the fortune text in quotes for display."""
+    wrapped = textwrap.wrap(fortune, width=44)
+    if len(wrapped) == 1:
+        return [f'"{wrapped[0]}"']
+    out = [f'"{wrapped[0]}']
+    out += wrapped[1:-1]
+    out.append(f'{wrapped[-1]}"')
     return out
 
 
-def _group_block(lines: list[str], justify: str = "left") -> list[str]:
-    """Normalize a group of art lines to a fixed width.
-
-    Keeping every line of a group the same width preserves the
-    relative alignment of the ASCII art when the group is later
-    centered inside the border.
-    """
+def _group_block(lines: list[str]) -> list[str]:
+    """Normalize a group of art lines to the same width so the
+    relative alignment of the ASCII art survives centering."""
     width = max(len(line) for line in lines)
-    if justify == "center":
-        return [line.center(width) for line in lines]
     return [line.ljust(width) for line in lines]
 
 
-def build_fortune_art(fortune: str) -> str:
+def build_fortune_art(fortune: str, date_str: str) -> str:
     """Assemble the bordered ASCII-art fortune block."""
-    divider = "*~" * (INNER_WIDTH // 2)
-    lines = [
+    signature = random.choice(SIGNATURES)
+    closer = random.choice(CLOSERS)
+    divider = ("* " * (INNER_WIDTH // 2)).strip()
+
+    lines: list[str] = [
         "",
-        "*  F O R T U N E   O F   T H E   W I S E  *",
+        "*  F O R T U N E   O F   T H E   D A Y  *",
         "",
         f"told by {FORTUNE_TELLER} | mood: {MOOD}",
+        date_str,
         "",
     ]
-    lines += _group_block(_fortune_lines(fortune), justify="center")
+    lines += _group_block(_fortune_lines(fortune))
     lines += ["", divider, ""]
-    lines += _group_block(SASSY_GOOSE)
-    lines += ["", '"hmph. You\'re welcome." - the goose', ""]
+    lines += _group_block(GOOSE.strip("\n").splitlines())
+    lines += [""]
+    lines += textwrap.wrap(signature, width=INNER_WIDTH)
+    lines += textwrap.wrap(closer, width=INNER_WIDTH)
+    lines += [""]
 
-    width = max(INNER_WIDTH, max(len(line) for line in lines))
-    border = "+" + "-" * width + "+"
+    border = "+" + "-" * INNER_WIDTH + "+"
     framed = [border]
-    framed += ["|" + line.center(width) + "|" for line in lines]
+    framed += ["|" + line.center(INNER_WIDTH) + "|" for line in lines]
     framed.append(border)
     return "\n".join(framed)
 
 
-def archive_if_exists(target: Path) -> "Path | None":
+def archive_if_exists(target: Path) -> Path | None:
     """Move target into ./old/ with a timestamp if it exists."""
     if not target.exists():
         return None
@@ -130,10 +148,10 @@ def archive_if_exists(target: Path) -> "Path | None":
 def main() -> int:
     now = datetime.now()
     fortune = random.choice(FORTUNES)
-    art = build_fortune_art(fortune)
+    art = build_fortune_art(fortune, now.strftime("%A, %B %d, %Y"))
 
     markdown = (
-        "# Fortune of the Wise\n\n"
+        "# Fortune of the Day\n\n"
         f"*Consulted {FORTUNE_TELLER} on {now:%Y-%m-%d %H:%M} "
         f"- mood: {MOOD}.*\n\n"
         "```\n"
@@ -143,7 +161,7 @@ def main() -> int:
 
     target = Path.cwd() / "fortune.md"
     archived = archive_if_exists(target)
-    if archived:
+    if archived is not None:
         print(f"Moved existing fortune to {archived}")
 
     target.write_text(markdown, encoding="utf-8")
