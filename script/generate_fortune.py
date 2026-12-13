@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Generate a fortune from Madame Gander, a fictional fortune teller
-in a grumpy mood.
+"""Generate a fortune from Grumpilda, a fictional fortune teller with a grumpy mood.
 
-The output is a visually appealing ASCII-art fortune (title, grumpy
-fortune text, a divider, and a sassy honking goose) inside an ASCII
-border, written to fortune.md in the current directory. If fortune.md
-already exists, it is moved into ./old/ (with a timestamp) before the
-new file is created.
+The fortune is rendered as visually appealing ASCII art inside an ASCII
+border: the fortune text on top, a divider, then a sassy goose below it.
+The result is written to ``fortune.md`` in the current directory. If
+``fortune.md`` already exists, it is moved into ``./old/`` (with a
+timestamp) before the new file is created.
 """
 
 from __future__ import annotations
@@ -17,129 +16,172 @@ import textwrap
 from datetime import datetime
 from pathlib import Path
 
-FORTUNE_TELLER = "Madame Gander"
+TELLER = "Grumpilda the Grumpy Goose"
 MOOD = "grumpy"
-INNER_WIDTH = 50  # inner width of the ASCII border box
+OUT_PATH = Path("fortune.md")
+OLD_DIR = Path("old")
+
+INNER_WIDTH = 52          # inner width of the ASCII border box
+FORTUNE_WRAP = 48         # line width for the wrapped fortune text
 
 FORTUNES = [
-    "Fine. FINE. I will do it. Your future is foggy, which is convenient, "
-    "because I am too grumpy to read it properly. Someone you trust will "
-    "betray you. An opportunity comes from the southeast. You will eat too "
-    "many oysters. Do not ask me to repeat this.",
-    "Oh, wonderful, another one. Listen closely: a tall stranger in a blue "
-    "hat will bring you mild trouble. Money found is not money kept. And "
-    "yes, your cat has been plotting against you for months. I did not make "
-    "this up; I am merely the messenger. And the messenger is annoyed.",
-    "I am not getting up, but since you are standing there: a journey you "
-    "planned for spring will be delayed. A buried secret will come to light. "
-    "A gift you did not order arrives on a Tuesday. You are welcome. Do not "
-    "mention this.",
-    "Last one today, and I am billing you in honks. You will meet someone "
-    "with your name. An old argument will resurface. Read everything before "
-    "you sign it. Now leave my pond, please.",
-    "I did NOT wake up for this. But: a small betrayal is hidden inside a "
-    "large favor. Wear something other than yellow; the universe is running "
-    "low. And when a goose stares at you, it is thinking of you. It is "
-    "always thinking of you. It is me. I am always thinking of you. Move along.",
+    "An opportunity will come from the southeast, wrapped in a minor "
+    "inconvenience and a lecture. A journey you kept postponing will bill "
+    "you for the time you spent avoiding it. Wear something other than "
+    "yellow; the universe is running low. Do not ask me to repeat this.",
+    "Love is on the horizon. It is four hundred miles away, and it is "
+    "raining. You will cross paths with someone who knows exactly what you "
+    "said last Tuesday, and they are not happy about it. Neither, honestly, "
+    "am I.",
+    "A tall stranger in a blue hat will bring you mild trouble. Your cat "
+    "has been plotting against you for months, and I confess I agree with "
+    "the cat. Money found is not money kept, and I am not the one to hold "
+    "it. Next.",
+    "Beware: a small inconvenience will ruin a good day. That is all I can "
+    "tell you. My tea is getting cold and I will not go deeper for anyone "
+    "who does not bring me a treat. If you must linger, bring the treat.",
+    "A great treasure awaits you. It is under the sofa, it has been there "
+    "for months, and it is not moving. Neither are you. A buried secret "
+    "will come to light, and you will be annoyed at your own memory. Hmph.",
+    "You have a gift that will open a door. The door is a closet; the gift "
+    "is subtle. A journey you have not planned is already being planned by "
+    "someone else. And if a goose is staring at you, it is thinking of you. "
+    "It is me. Move along.",
+    "Money will come to you. Not today. Possibly. Maybe. This week's "
+    "greatest triumph will be putting up with someone, and it is not me. I "
+    "must stress that, though. The pond is calm, which I am choosing to "
+    "interpret as a sign. I am going back to sleep.",
+    "Someone you trust will tell you the truth, at the worst possible "
+    "moment, in a voice you will not forget. Wear something other than red; "
+    "it has caused a scene twice this week. A kind word will arrive wrapped "
+    "in a grumpy one. You are welcome. Do not mention this.",
 ]
 
 SIGNATURES = [
-    "- Madame Gander (that's the last one today)",
-    "- Old Gander. Knocking on the door does not work.",
-    "- Madame Gander. The tea is cold. So am I.",
-    "- Gander the Grumpy. Honk if you understand.",
+    "- Grumpilda. The tea is cold. So am I.",
+    "- Grumpilda the Grumpy Goose, fortune teller (reluctantly certified).",
+    "- Old Grumpilda. The pond is small and my patience is smaller.",
+    "- Grumpilda. I did this in honor of my day off.",
+]
+
+OMENS = [
+    "omen: a goose that does not blink",
+    "omen: a ruffle of feathers, aimed directly at you",
+    "omen: one pointed HONK, followed by silence",
+    "omen: the pond is calm; the goose is less so",
 ]
 
 CLOSERS = [
-    "Now get out of my pond.",
-    "I am going back to sleep.",
-    "Do not test me.",
     "HNNK.",
+    "*the goose leaves you on read*",
+    "honk if you were going to do something about this.",
 ]
 
+# Sassy goose: squinting eyes, flat beak, "hmph." speech bubble, folded
+# wings, webbed feet. Column-aligned ASCII art.
 GOOSE = r"""
-               HNNK!
-              /
-             /
-      \__  __/
-     .-'    '-.
-    ( o    o )
-     \   __   /
-       \  V  /
-         \__/
-         |  |
-         |  |
-         |  |
-       /~~~~~~\
-      /  ~~~~~~  \
-     / ~~~~~~~~~~ \
-      \ ~~~~~~~ /
-       \______/
-         |  |
-         |  |
-        _|  |_
-       (__)  (__)
+                 .---.      |_________|
+                / .-. \     | hmph.   |
+               |  > <  |    |_________|
+               |   =   |         \
+                \_____/
+                  |  |
+                  |  |
+             .----+--+-.
+            /            \
+            |   \     /  |
+            |    \   /   |
+            |    '---'   |
+            \            /
+                |    |
+                |    |
+               _|    |_
+              (__)  (__)
 """
 
 
-def _fortune_lines(fortune: str) -> list[str]:
-    """Wrap the fortune text in quotes for display."""
-    wrapped = textwrap.wrap(fortune, width=44)
-    if len(wrapped) == 1:
-        return [f'"{wrapped[0]}"']
-    out = [f'"{wrapped[0]}']
-    out += wrapped[1:-1]
-    out.append(f'{wrapped[-1]}"')
-    return out
-
-
-def _group_block(lines: list[str]) -> list[str]:
-    """Normalize a group of art lines to the same width so the
-    relative alignment of the ASCII art survives centering."""
+def block(lines: list[str]) -> list[str]:
+    """Left-pad a fixed-width art block to a common width so that
+    centering the whole block keeps the art's internal alignment."""
     width = max(len(line) for line in lines)
     return [line.ljust(width) for line in lines]
 
 
-def build_fortune_art(fortune: str, date_str: str) -> str:
-    """Assemble the bordered ASCII-art fortune block."""
-    signature = random.choice(SIGNATURES)
-    closer = random.choice(CLOSERS)
-    divider = ("* " * (INNER_WIDTH // 2)).strip()
+def quote_wrap(text: str) -> list[str]:
+    """Wrap fortune text in quotes for display."""
+    wrapped = textwrap.wrap(text, width=FORTUNE_WRAP)
+    out: list[str] = []
+    for i, chunk in enumerate(wrapped):
+        if i == 0:
+            chunk = '"' + chunk
+        if i == len(wrapped) - 1:
+            chunk = chunk + '"'
+        out.append(chunk)
+    return out
 
+
+def build_content_lines(
+    fortune: str,
+    omen: str,
+    signature: str,
+    closer: str,
+    date_str: str,
+    fortune_no: int,
+) -> list[str]:
+    """Assemble the inner lines of the fortune card, in order:
+    header, fortune, divider, goose, footer."""
     lines: list[str] = [
         "",
-        "*  F O R T U N E   O F   T H E   D A Y  *",
+        "* F O R T U N E   O F   T H E   D A Y *",
         "",
-        f"told by {FORTUNE_TELLER} | mood: {MOOD}",
-        date_str,
+        f"told by {TELLER} | mood: {MOOD}",
+        f"{date_str} | fortune no. {fortune_no}",
+        omen,
         "",
     ]
-    lines += _group_block(_fortune_lines(fortune))
-    lines += ["", divider, ""]
-    lines += _group_block(GOOSE.strip("\n").splitlines())
-    lines += [""]
-    lines += textwrap.wrap(signature, width=INNER_WIDTH)
-    lines += textwrap.wrap(closer, width=INNER_WIDTH)
-    lines += [""]
+    lines += quote_wrap(fortune)
+    lines += [
+        "",
+        "~" * INNER_WIDTH,
+        "",
+    ]
+    lines += block(GOOSE.strip("\n").split("\n"))
+    lines += [
+        "",
+        "* the goose, who is not pleased to be consulted *",
+        "",
+        signature,
+        closer,
+        "",
+    ]
+    return lines
 
-    border = "+" + "-" * INNER_WIDTH + "+"
-    framed = [border]
+
+def frame(lines: list[str]) -> str:
+    """Wrap content lines in an ASCII border."""
+    for line in lines:
+        if len(line) > INNER_WIDTH:
+            raise ValueError(f"line too wide for border ({len(line)} > {INNER_WIDTH}): {line!r}")
+    edge = "+" + "-" * INNER_WIDTH + "+"
+    framed = [edge]
     framed += ["|" + line.center(INNER_WIDTH) + "|" for line in lines]
-    framed.append(border)
+    framed.append(edge)
     return "\n".join(framed)
 
 
-def archive_if_exists(target: Path) -> Path | None:
-    """Move target into ./old/ with a timestamp if it exists."""
+def archive_existing(target: Path) -> Path | None:
+    """Move an existing fortune file into ./old/ with a timestamp.
+
+    Returns the archive destination, or None if there was nothing to move.
+    """
     if not target.exists():
         return None
-    old_dir = target.parent / "old"
-    old_dir.mkdir(exist_ok=True)
+    OLD_DIR.mkdir(exist_ok=True)
     stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    dest = old_dir / f"fortune-{stamp}.md"
+    dest = OLD_DIR / f"fortune-{stamp}.md"
     n = 1
     while dest.exists():
-        dest = old_dir / f"fortune-{stamp}-{n}.md"
+        dest = OLD_DIR / f"fortune-{stamp}-{n}.md"
         n += 1
     shutil.move(str(target), str(dest))
     return dest
@@ -148,21 +190,33 @@ def archive_if_exists(target: Path) -> Path | None:
 def main() -> int:
     now = datetime.now()
     fortune = random.choice(FORTUNES)
-    art = build_fortune_art(fortune, now.strftime("%A, %B %d, %Y"))
+    signature = random.choice(SIGNATURES)
+    omen = random.choice(OMENS)
+    closer = random.choice(CLOSERS)
+    fortune_no = now.timetuple().tm_yday  # day of the year
+
+    content = build_content_lines(
+        fortune,
+        omen,
+        signature,
+        closer,
+        now.strftime("%A, %B %d, %Y"),
+        fortune_no,
+    )
+    art = frame(content)
 
     markdown = (
         "# Fortune of the Day\n\n"
-        f"*Consulted {FORTUNE_TELLER} on {now:%Y-%m-%d %H:%M} "
-        f"- mood: {MOOD}.*\n\n"
+        f"*Consulted {TELLER} on {now:%Y-%m-%d %H:%M} - mood: {MOOD}.*\n\n"
         "```\n"
         f"{art}\n"
         "```\n"
     )
 
-    target = Path.cwd() / "fortune.md"
-    archived = archive_if_exists(target)
+    target = Path.cwd() / OUT_PATH
+    archived = archive_existing(target)
     if archived is not None:
-        print(f"Moved existing fortune to {archived}")
+        print(f"Archived existing fortune to {archived}")
 
     target.write_text(markdown, encoding="utf-8")
     print(markdown)
