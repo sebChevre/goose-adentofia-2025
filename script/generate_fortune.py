@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Generate a fortune from Grumpilda, a fictional fortune teller with a grumpy mood.
+"""Generate a fortune from Marigold, a fictional fortune teller with an
+introspective mood.
 
 The fortune is rendered as visually appealing ASCII art inside an ASCII
 border: the fortune text on top, a divider, then a sassy goose below it.
@@ -16,68 +17,79 @@ import textwrap
 from datetime import datetime
 from pathlib import Path
 
-TELLER = "Grumpilda the Grumpy Goose"
-MOOD = "grumpy"
+TELLER = "Marigold the Introspective Goose"
+MOOD = "introspective"
 OUT_PATH = Path("fortune.md")
 OLD_DIR = Path("old")
 
-INNER_WIDTH = 52          # inner width of the ASCII border box
-FORTUNE_WRAP = 48         # line width for the wrapped fortune text
+INNER_WIDTH = 64          # inner width of the ASCII border box
+FORTUNE_WRAP = 60         # line width for the wrapped fortune text
 
 FORTUNES = [
-    "An opportunity will come from the southeast, wrapped in a minor "
-    "inconvenience and a lecture. A journey you kept postponing will bill "
-    "you for the time you spent avoiding it. Wear something other than "
-    "yellow; the universe is running low. Do not ask me to repeat this.",
-    "Love is on the horizon. It is four hundred miles away, and it is "
-    "raining. You will cross paths with someone who knows exactly what you "
-    "said last Tuesday, and they are not happy about it. Neither, honestly, "
-    "am I.",
-    "A tall stranger in a blue hat will bring you mild trouble. Your cat "
-    "has been plotting against you for months, and I confess I agree with "
-    "the cat. Money found is not money kept, and I am not the one to hold "
-    "it. Next.",
-    "Beware: a small inconvenience will ruin a good day. That is all I can "
-    "tell you. My tea is getting cold and I will not go deeper for anyone "
-    "who does not bring me a treat. If you must linger, bring the treat.",
-    "A great treasure awaits you. It is under the sofa, it has been there "
-    "for months, and it is not moving. Neither are you. A buried secret "
-    "will come to light, and you will be annoyed at your own memory. Hmph.",
-    "You have a gift that will open a door. The door is a closet; the gift "
-    "is subtle. A journey you have not planned is already being planned by "
-    "someone else. And if a goose is staring at you, it is thinking of you. "
-    "It is me. Move along.",
-    "Money will come to you. Not today. Possibly. Maybe. This week's "
-    "greatest triumph will be putting up with someone, and it is not me. I "
-    "must stress that, though. The pond is calm, which I am choosing to "
-    "interpret as a sign. I am going back to sleep.",
-    "Someone you trust will tell you the truth, at the worst possible "
-    "moment, in a voice you will not forget. Wear something other than red; "
-    "it has caused a scene twice this week. A kind word will arrive wrapped "
-    "in a grumpy one. You are welcome. Do not mention this.",
+    "The question you keep asking the world is one you already answered. "
+    "You are not looking for the answer; you are looking for permission. "
+    "It is granted, and it was always yours. Put the question down before "
+    "it starts nesting in your chest.",
+    "There is a version of you that stopped answering the phone years "
+    "ago. She has been sitting in your hallway ever since, waiting for an "
+    "apology that is not coming. You may hang up now. I will not tell her "
+    "I said anything. I am a goose, after all. We do not gossip. We do "
+    "occasionally honk about it, but that is different.",
+    "You are not broken. You are composting. There is a difference. What "
+    "you are breaking down is becoming exactly what the next season of "
+    "you will feed on. Be patient with the process. Compost does not make "
+    "a sound, and that is the point.",
+    "The person you are most afraid of becoming is the one you have been "
+    "avoiding becoming. She has your face and, I am told, better posture. "
+    "Say hello. She has been trying for a long time, and she is tired of "
+    "waiting on the inside of the mirror. So am I, though I will not "
+    "admit that out loud.",
+    "You will find what you are looking for on the third day of next "
+    "week, at the exact moment you stop looking. The universe operates "
+    "that way. Also: you are overthinking this. I am a goose and I have "
+    "noticed. I have noticed a great deal about you, and most of it is "
+    "fine. The rest is also fine. It is all fine. Stop circling.",
+    "A quiet voice inside you is trying to tell you something, and you "
+    "keep raising the television. You cannot drown it forever; it is the "
+    "only voice that will not lie to you, which is precisely why you keep "
+    "raising the television. Lower the volume. It is going to say the "
+    "truth, and then it is going to go back to being quiet, because that "
+    "is what honest things do.",
+    "You are not behind. You are not behind. You are holding yourself to "
+    "a timetable written by people who never had to carry what you carry. "
+    "The path you are on is yours; it has your footprints in it and your "
+    "hesitations, which are its best features. Keep walking. Stop checking "
+    "the clock. The clock does not know you. I do, and I say it is early.",
+    "The thing you dislike most about yourself is the thing you dislike "
+    "in others. It is a feature, not a flaw. It is the part of you that "
+    "has been protecting you, poorly but faithfully. Thank it. Then tell "
+    "it the new rules. It will not like the new rules. Neither will you. "
+    "You will both be fine. I have seen worse ponds.",
 ]
 
 SIGNATURES = [
-    "- Grumpilda. The tea is cold. So am I.",
-    "- Grumpilda the Grumpy Goose, fortune teller (reluctantly certified).",
-    "- Old Grumpilda. The pond is small and my patience is smaller.",
-    "- Grumpilda. I did this in honor of my day off.",
+    "- Marigold. I am going to go think about this some more.",
+    "- Marigold. (She is looking at you, inwardly.)",
+    "- Marigold. The pond is quiet. So, eventually, are you.",
+    "- Marigold. I reread that fortune three times. Keep it.",
 ]
 
 OMENS = [
-    "omen: a goose that does not blink",
-    "omen: a ruffle of feathers, aimed directly at you",
-    "omen: one pointed HONK, followed by silence",
-    "omen: the pond is calm; the goose is less so",
+    "omen: the goose has been staring into the middle distance",
+    "omen: a feather drifted off, and she did not retrieve it",
+    "omen: the pond is reflecting more than usual today",
+    "omen: one slow blink, aimed directly at your insides",
+    "omen: she rehearsed this fortune and kept the second draft",
 ]
 
 CLOSERS = [
-    "HNNK.",
-    "*the goose leaves you on read*",
-    "honk if you were going to do something about this.",
+    "*the goose returns to her thoughts, mid-sentence*",
+    "*a long, inward-facing stare*",
+    "*she is still thinking. you are not required to think back.*",
+    "*hmph. inwardly.*",
 ]
 
-# Sassy goose: squinting eyes, flat beak, "hmph." speech bubble, folded
+# Sassy goose: sassy side-eye, flat beak, "hmph." speech bubble, folded
 # wings, webbed feet. Column-aligned ASCII art.
 GOOSE = r"""
                  .---.      |_________|
@@ -148,7 +160,7 @@ def build_content_lines(
     lines += block(GOOSE.strip("\n").split("\n"))
     lines += [
         "",
-        "* the goose, who is not pleased to be consulted *",
+        "* the goose, lost in thought (but sassy about it) *",
         "",
         signature,
         closer,
