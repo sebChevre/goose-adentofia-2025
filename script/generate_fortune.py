@@ -1,238 +1,151 @@
 #!/usr/bin/env python3
-"""Generate a fortune from Marigold, a fictional fortune teller with an
-introspective mood.
+"""Generate a fortune from Sibyl, the wise and sassy goose fortune teller.
 
-The fortune is rendered as visually appealing ASCII art inside an ASCII
-border: the fortune text on top, a divider, then a sassy goose below it.
-The result is written to ``fortune.md`` in the current directory. If
-``fortune.md`` already exists, it is moved into ``./old/`` (with a
-timestamp) before the new file is created.
+The fortune - framed in an ASCII border, with a divider between the
+fortune text and the sassy goose - is written to ./fortune.md.
+If fortune.md already exists, it is first archived into ./old/.
 """
-
-from __future__ import annotations
 
 import random
 import shutil
+import sys
 import textwrap
 from datetime import datetime
 from pathlib import Path
+from typing import Optional
 
-TELLER = "Marigold the Introspective Goose"
-MOOD = "introspective"
-OUT_PATH = Path("fortune.md")
+# ---------------------------------------------------------------------------
+# Configuration
+# ---------------------------------------------------------------------------
+
+FORTUNE_FILE = Path("fortune.md")
 OLD_DIR = Path("old")
 
-INNER_WIDTH = 64          # inner width of the ASCII border box
-FORTUNE_WRAP = 60         # line width for the wrapped fortune text
+INNER_WIDTH = 70      # content width inside the border
+FORTUNE_WRAP = 62     # wrap width for the fortune text
+
+TITLE = "T H E   O R A C L E   O F   F E A T H E R S"
+SUBTITLE = "Sibyl the Wise Goose - Fortune Teller of the Pond"
+MOOD_LINE = "Mood: WISE    (with the sass one deserves)"
+DIVIDER = "~" * 20 + "  *  " + "~" * 20
+SIGNOFF = "- Sibyl, who has seen a thousand ponds and not one bad omen"
 
 FORTUNES = [
-    "The question you keep asking the world is one you already answered. "
-    "You are not looking for the answer; you are looking for permission. "
-    "It is granted, and it was always yours. Put the question down before "
-    "it starts nesting in your chest.",
-    "There is a version of you that stopped answering the phone years "
-    "ago. She has been sitting in your hallway ever since, waiting for an "
-    "apology that is not coming. You may hang up now. I will not tell her "
-    "I said anything. I am a goose, after all. We do not gossip. We do "
-    "occasionally honk about it, but that is different.",
-    "You are not broken. You are composting. There is a difference. What "
-    "you are breaking down is becoming exactly what the next season of "
-    "you will feed on. Be patient with the process. Compost does not make "
-    "a sound, and that is the point.",
-    "The person you are most afraid of becoming is the one you have been "
-    "avoiding becoming. She has your face and, I am told, better posture. "
-    "Say hello. She has been trying for a long time, and she is tired of "
-    "waiting on the inside of the mirror. So am I, though I will not "
-    "admit that out loud.",
-    "You will find what you are looking for on the third day of next "
-    "week, at the exact moment you stop looking. The universe operates "
-    "that way. Also: you are overthinking this. I am a goose and I have "
-    "noticed. I have noticed a great deal about you, and most of it is "
-    "fine. The rest is also fine. It is all fine. Stop circling.",
-    "A quiet voice inside you is trying to tell you something, and you "
-    "keep raising the television. You cannot drown it forever; it is the "
-    "only voice that will not lie to you, which is precisely why you keep "
-    "raising the television. Lower the volume. It is going to say the "
-    "truth, and then it is going to go back to being quiet, because that "
-    "is what honest things do.",
-    "You are not behind. You are not behind. You are holding yourself to "
-    "a timetable written by people who never had to carry what you carry. "
-    "The path you are on is yours; it has your footprints in it and your "
-    "hesitations, which are its best features. Keep walking. Stop checking "
-    "the clock. The clock does not know you. I do, and I say it is early.",
-    "The thing you dislike most about yourself is the thing you dislike "
-    "in others. It is a feature, not a flaw. It is the part of you that "
-    "has been protecting you, poorly but faithfully. Thank it. Then tell "
-    "it the new rules. It will not like the new rules. Neither will you. "
-    "You will both be fine. I have seen worse ponds.",
+    "A storm will pass by Thursday. The goose who waits beneath the willow keeps its feathers dry; be patient, for the rain is teaching you something you did not ask to learn.",
+    "Three people around you hold a truth you need to hear. Listen to the quietest one - they have been waiting a long time, and they will not ask twice.",
+    "The door you fear is already open. Walk through it before you talk yourself out of it; fear shrinks the moment you look at it sideways.",
+    "A letter will arrive with news that changes nothing and everything. Read it twice - the first time feeds the ego, the second time feeds the soul.",
+    "The river does not apologize for flowing. Carry your burdens to it and let the current do the heavy lifting.",
+    "You will be wrong about something this week. Good. You will be right about something bigger. Even better.",
+    "Money is a bird that lands on open hands, not closed fists. Loosen your grip before you wonder where it went.",
+    "Someone will doubt you this month. Remember: even the stars are doubted until they rise.",
+    "The path of least resistance is a comfortable swamp. Choose the steep road - the view at the top is worth the blisters.",
+    "Greatness is not coming for you; it is the one you already are. Stop waiting for permission and start being annoyingly excellent.",
 ]
 
-SIGNATURES = [
-    "- Marigold. I am going to go think about this some more.",
-    "- Marigold. (She is looking at you, inwardly.)",
-    "- Marigold. The pond is quiet. So, eventually, are you.",
-    "- Marigold. I reread that fortune three times. Keep it.",
-]
-
-OMENS = [
-    "omen: the goose has been staring into the middle distance",
-    "omen: a feather drifted off, and she did not retrieve it",
-    "omen: the pond is reflecting more than usual today",
-    "omen: one slow blink, aimed directly at your insides",
-    "omen: she rehearsed this fortune and kept the second draft",
-]
-
-CLOSERS = [
-    "*the goose returns to her thoughts, mid-sentence*",
-    "*a long, inward-facing stare*",
-    "*she is still thinking. you are not required to think back.*",
-    "*hmph. inwardly.*",
-]
-
-# Sassy goose: sassy side-eye, flat beak, "hmph." speech bubble, folded
-# wings, webbed feet. Column-aligned ASCII art.
+# Sassy goose: monocle for the wisdom, raised brow for the sass,
+# standing smugly in her pond.
 GOOSE = r"""
-                 .---.      |_________|
-                / .-. \     | hmph.   |
-               |  > <  |    |_________|
-               |   =   |         \
-                \_____/
-                  |  |
-                  |  |
-             .----+--+-.
-            /            \
-            |   \     /  |
-            |    \   /   |
-            |    '---'   |
-            \            /
-                |    |
-                |    |
-               _|    |_
-              (__)  (__)
+                 (hmph.)
+            .-~~~~~~-.
+           /  /\      \
+          | (o)     o  |
+           \    ____   /
+            '-.____.-'
+              \     /
+               \   /
+                \ /
+                / \
+              /       \
+             /   ~~~~    \
+            /   ~~~~~~~    \
+           /    ~~~~       \
+          /                  \
+         /                    \
+        /                      \
+       /                        \
+      /                          \
+     /                            \
+    /                              \
+   /                                \
+  /                                  \
+ /                                    \
+/______________________________________\
+                    |      |
+                    |      |
+ ~~~ ~~~~ ~ ~~~ ~~~ |      | ~~~ ~ ~ ~~~~
+~ ~~~~ ~ ~~~ ~ ~~~~ |      | ~~~~ ~ ~ ~~~
+ ~~~ ~ ~~~~ ~ ~~~ ~~~~~ ~ ~~~~ ~ ~~~ ~ ~~
 """
 
 
-def block(lines: list[str]) -> list[str]:
-    """Left-pad a fixed-width art block to a common width so that
-    centering the whole block keeps the art's internal alignment."""
-    width = max(len(line) for line in lines)
-    return [line.ljust(width) for line in lines]
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
 
-
-def quote_wrap(text: str) -> list[str]:
-    """Wrap fortune text in quotes for display."""
-    wrapped = textwrap.wrap(text, width=FORTUNE_WRAP)
-    out: list[str] = []
-    for i, chunk in enumerate(wrapped):
-        if i == 0:
-            chunk = '"' + chunk
-        if i == len(wrapped) - 1:
-            chunk = chunk + '"'
-        out.append(chunk)
-    return out
-
-
-def build_content_lines(
-    fortune: str,
-    omen: str,
-    signature: str,
-    closer: str,
-    date_str: str,
-    fortune_no: int,
-) -> list[str]:
-    """Assemble the inner lines of the fortune card, in order:
-    header, fortune, divider, goose, footer."""
-    lines: list[str] = [
-        "",
-        "* F O R T U N E   O F   T H E   D A Y *",
-        "",
-        f"told by {TELLER} | mood: {MOOD}",
-        f"{date_str} | fortune no. {fortune_no}",
-        omen,
-        "",
-    ]
-    lines += quote_wrap(fortune)
-    lines += [
-        "",
-        "~" * INNER_WIDTH,
-        "",
-    ]
-    lines += block(GOOSE.strip("\n").split("\n"))
-    lines += [
-        "",
-        "* the goose, lost in thought (but sassy about it) *",
-        "",
-        signature,
-        closer,
-        "",
-    ]
-    return lines
-
-
-def frame(lines: list[str]) -> str:
-    """Wrap content lines in an ASCII border."""
-    for line in lines:
-        if len(line) > INNER_WIDTH:
-            raise ValueError(f"line too wide for border ({len(line)} > {INNER_WIDTH}): {line!r}")
-    edge = "+" + "-" * INNER_WIDTH + "+"
-    framed = [edge]
-    framed += ["|" + line.center(INNER_WIDTH) + "|" for line in lines]
-    framed.append(edge)
-    return "\n".join(framed)
-
-
-def archive_existing(target: Path) -> Path | None:
-    """Move an existing fortune file into ./old/ with a timestamp.
-
-    Returns the archive destination, or None if there was nothing to move.
-    """
-    if not target.exists():
+def archive_previous() -> Optional[Path]:
+    """Move an existing fortune.md into ./old/ so a fresh one can be written."""
+    if not FORTUNE_FILE.exists():
         return None
     OLD_DIR.mkdir(exist_ok=True)
-    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
-    dest = OLD_DIR / f"fortune-{stamp}.md"
-    n = 1
-    while dest.exists():
-        dest = OLD_DIR / f"fortune-{stamp}-{n}.md"
-        n += 1
-    shutil.move(str(target), str(dest))
+    dest = OLD_DIR / FORTUNE_FILE.name
+    if dest.exists():
+        dest = OLD_DIR / f"fortune-{datetime.now():%Y%m%d-%H%M%S}.md"
+    shutil.move(FORTUNE_FILE, dest)
     return dest
 
 
-def main() -> int:
-    now = datetime.now()
+def build_fortune() -> str:
+    """Assemble the full bordered fortune text."""
     fortune = random.choice(FORTUNES)
-    signature = random.choice(SIGNATURES)
-    omen = random.choice(OMENS)
-    closer = random.choice(CLOSERS)
-    fortune_no = now.timetuple().tm_yday  # day of the year
+    cast_time = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    content = build_content_lines(
-        fortune,
-        omen,
-        signature,
-        closer,
-        now.strftime("%A, %B %d, %Y"),
-        fortune_no,
-    )
-    art = frame(content)
+    wrapped = textwrap.wrap(fortune, FORTUNE_WRAP) or [fortune]
+    fortune_lines = ['  "' + wrapped[0]]
+    fortune_lines += ["    " + chunk for chunk in wrapped[1:]]
+    fortune_lines[-1] += '  "'
 
-    markdown = (
-        "# Fortune of the Day\n\n"
-        f"*Consulted {TELLER} on {now:%Y-%m-%d %H:%M} - mood: {MOOD}.*\n\n"
-        "```\n"
-        f"{art}\n"
-        "```\n"
-    )
+    content = [
+        "",
+        TITLE,
+        "*" * len(TITLE),
+        SUBTITLE,
+        MOOD_LINE,
+        f"Cast on {cast_time}, by the pond",
+        "",
+        *fortune_lines,
+        "",
+        DIVIDER,
+        "",
+        *GOOSE.strip("\n").splitlines(),
+        "",
+        SIGNOFF,
+        "",
+    ]
 
-    target = Path.cwd() / OUT_PATH
-    archived = archive_existing(target)
+    border = "+" + "=" * (INNER_WIDTH + 2) + "+"
+    framed = [border]
+    for raw in content:
+        framed.append("|" + raw.strip().center(INNER_WIDTH) + "|")
+    framed.append(border)
+    return "\n".join(framed) + "\n"
+
+
+# ---------------------------------------------------------------------------
+# Entry point
+# ---------------------------------------------------------------------------
+
+def main() -> int:
+    archived = archive_previous()
+    text = build_fortune()
+    FORTUNE_FILE.write_text(text, encoding="utf-8")
+
+    print(text)
+    note = f"[ fortune saved to {FORTUNE_FILE}"
     if archived is not None:
-        print(f"Archived existing fortune to {archived}")
-
-    target.write_text(markdown, encoding="utf-8")
-    print(markdown)
-    print(f"Fortune written to {target}")
+        note += f"; previous version archived to {archived}"
+    note += " ]"
+    print(note)
     return 0
 
 
