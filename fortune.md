@@ -1,48 +1,52 @@
-+========================================================================+
-|                                                                      |
-|             T H E   O R A C L E   O F   F E A T H E R S              |
-|             *******************************************              |
-|          Sibyl the Wise Goose - Fortune Teller of the Pond           |
-|              Mood: WISE    (with the sass one deserves)              |
-|                Cast on 2026-12-15 08:14, by the pond                 |
-|                                                                      |
-|       "A letter will arrive with news that changes nothing and       |
-|    everything. Read it twice - the first time feeds the ego, the     |
-|                    second time feeds the soul.  "                    |
-|                                                                      |
-|            ~~~~~~~~~~~~~~~~~~~~  *  ~~~~~~~~~~~~~~~~~~~~             |
-|                                                                      |
-|                               (hmph.)                                |
-|                              .-~~~~~~-.                              |
-|                             /  /\      \                             |
-|                            | (o)     o  |                            |
-|                            \    ____   /                             |
-|                              '-.____.-'                              |
-|                               \     /                                |
-|                                \   /                                 |
-|                                 \ /                                  |
-|                                 / \                                  |
-|                              /       \                               |
-|                            /   ~~~~    \                             |
-|                           /   ~~~~~~~    \                           |
-|                          /    ~~~~       \                           |
-|                         /                  \                         |
-|                        /                    \                        |
-|                       /                      \                       |
-|                      /                        \                      |
-|                     /                          \                     |
-|                    /                            \                    |
-|                   /                              \                   |
-|                  /                                \                  |
-|                 /                                  \                 |
-|                /                                    \                |
-|               /______________________________________\               |
-|                               |      |                               |
-|                               |      |                               |
-|               ~~~ ~~~~ ~ ~~~ ~~~ |      | ~~~ ~ ~ ~~~~               |
-|              ~ ~~~~ ~ ~~~ ~ ~~~~ |      | ~~~~ ~ ~ ~~~               |
-|               ~~~ ~ ~~~~ ~ ~~~ ~~~~~ ~ ~~~~ ~ ~~~ ~ ~~               |
-|                                                                      |
-|     - Sibyl, who has seen a thousand ponds and not one bad omen      |
-|                                                                      |
-+========================================================================+
++==================================================================+
+|                                                                  |
+|           *******************************************            |
+|           *             THE SASSY GOOSE             *            |
+|           *              FORTUNE TELLER             *            |
+|           *******************************************            |
+|                                                                  |
+|                           Barbara Von Featherbottom              |
+|                    Sassy by nature, psychic by accident          |
+|           (credentials: one pond, two ducks, zero regrets)       |
+|                                                                  |
+|                            Cast on 2026-12-17 17:02              |
+|                 (readings are final, refunds are a myth)         |
+|                                                                  |
+|              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           |
+|                       YOUR FORTUNE FOR TODAY                     |
+|              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           |
+|                                                                  |
+|      "A major decision looms. The stars say yes. The moon says   |
+|        'whatever, you will do it anyway.' The moon has more      |
+|       experience than the stars, so file that under useful."     |
+|                                                                  |
+|  ~*~*~*~*~*~*~*~*~*~*~*~  ( hmph )  ~*~*~*~*~*~*~*~*~*~*~*~*~*~  |
+|                                                                  |
+|                                         ( hmph )                 |
+|                                       .-~~~~~~-.                 |
+|                                     (  o      - )                |
+|                                       \    __  /                 |
+|                                        \  (()) /                 |
+|                                         '.___.-'                 |
+|                                           |    |                 |
+|                                           |    |                 |
+|                                         /|    |\                 |
+|                                        /  |  |  \                |
+|                                      /   |  |   \                |
+|                                     /  .------.  \               |
+|                                   /  /        \  \               |
+|                                  |  |   ~~~   |  |               |
+|                                  |  |         |  |               |
+|                                   |  \________/  |               |
+|                                    \             /               |
+|                                     '-.........-'                |
+|                                           |    |                 |
+|                                           |    |                 |
+|                                         _|    |_                 |
+|                                        (o)    (o)                |
+|                              ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~             |
+|                                                                  |
+|              - Barbara, who saw your future and found it         |
+|                         "surprisingly adequate."                 |
+|                                                                  |
++==================================================================+
