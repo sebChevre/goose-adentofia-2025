@@ -1,52 +1,47 @@
-+==================================================================+
-|                                                                  |
-|           *******************************************            |
-|           *             THE SASSY GOOSE             *            |
-|           *              FORTUNE TELLER             *            |
-|           *******************************************            |
-|                                                                  |
-|                           Barbara Von Featherbottom              |
-|                    Sassy by nature, psychic by accident          |
-|           (credentials: one pond, two ducks, zero regrets)       |
-|                                                                  |
-|                            Cast on 2026-12-17 17:02              |
-|                 (readings are final, refunds are a myth)         |
-|                                                                  |
-|              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           |
-|                       YOUR FORTUNE FOR TODAY                     |
-|              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~           |
-|                                                                  |
-|      "A major decision looms. The stars say yes. The moon says   |
-|        'whatever, you will do it anyway.' The moon has more      |
-|       experience than the stars, so file that under useful."     |
-|                                                                  |
-|  ~*~*~*~*~*~*~*~*~*~*~*~  ( hmph )  ~*~*~*~*~*~*~*~*~*~*~*~*~*~  |
-|                                                                  |
-|                                         ( hmph )                 |
-|                                       .-~~~~~~-.                 |
-|                                     (  o      - )                |
-|                                       \    __  /                 |
-|                                        \  (()) /                 |
-|                                         '.___.-'                 |
-|                                           |    |                 |
-|                                           |    |                 |
-|                                         /|    |\                 |
-|                                        /  |  |  \                |
-|                                      /   |  |   \                |
-|                                     /  .------.  \               |
-|                                   /  /        \  \               |
-|                                  |  |   ~~~   |  |               |
-|                                  |  |         |  |               |
-|                                   |  \________/  |               |
-|                                    \             /               |
-|                                     '-.........-'                |
-|                                           |    |                 |
-|                                           |    |                 |
-|                                         _|    |_                 |
-|                                        (o)    (o)                |
-|                              ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~             |
-|                                                                  |
-|              - Barbara, who saw your future and found it         |
-|                         "surprisingly adequate."                 |
-|                                                                  |
-+==================================================================+
+╔════════════════════════════════════════════════════════════════════════╗
+║                                                                          ║
+║   ✦ · · · · · · · · · · · · · · · · · · · · · · ✦                        ║
+║     T H E   S A S S Y   G O O S E   O R A C L E                          ║
+║                                                                          ║
+║              Barbara Von Featherbottom                                   ║
+║     Introspective by nature, sassy by accident.                          ║
+║ (credentials: one pond, zero regrets, a mild distrust of horoscopes)     ║
+║                                                                          ║
+║             ~ Cast on 2026-12-19 15:43 ~                                 ║
+║       (readings are final; refunds are a myth)                           ║
+║                                                                          ║
+║      ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~                           ║
+║               Y O U R   F O R T U N E                                    ║
+║      ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~                           ║
+║                                                                          ║
+║ The mirror is not your enemy. It is just very                            ║
+║ on time. Whatever you are becoming is already                            ║
+║    there, standing behind your reflection,                               ║
+║ waiting for you to acknowledge the promotion.                            ║
+║                                                                          ║
+║    · · · ─────────────── ✦ ─────────────── · · ·                         ║
+║                                                                          ║
+║                            __                                            ║
+║                          .----.                                          ║
+║                         / o  \__                                         ║
+║                         \   /   ( hmph )                                 ║
+║                          \__/                                            ║
+║                          |  |                                            ║
+║                          |  |                                            ║
+║                         _/  \_                                           ║
+║                        /      \                                          ║
+║                       /        \                                         ║
+║                      /          \                                        ║
+║                     |            |                                       ║
+║                     |            |                                       ║
+║                      \          /                                        ║
+║                       \        /                                         ║
+║                        \______/                                          ║
+║                          |  |                                            ║
+║                          |  |                                            ║
+║                         _|  |_                                           ║
+║                        (o)   (o)                                         ║
+║                                                                          ║
+║         ( hmph. that's all you're getting.)                              ║
+║                                                                          ║
+╚════════════════════════════════════════════════════════════════════════╝

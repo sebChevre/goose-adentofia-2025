@@ -1,173 +1,193 @@
 #!/usr/bin/env python3
-"""Generate a sarcastic fortune from Barbara Von Featherbottom,
-the Sassy Goose Fortune Teller.
+"""generate_fortune.py — an introspective fortune from a fictional fortune teller.
 
-The fortune is rendered as ASCII art: an ASCII border around the
-whole thing, the fortune up top, a divider, and a sassy goose
-drawn in ASCII below it. The result is written to ./fortune.md in
-the current directory. If fortune.md already exists, it is first
-moved into ./old/.
+Renders a fortune as visually appealing ASCII art:
+
+  * an ASCII border wrapping the whole thing
+  * the fortune text up top
+  * a divider
+  * a sassy goose (the teller's spirit animal / office pet) below it
+
+The output is written to fortune.md in the current directory. If fortune.md
+already exists, it is moved into ./old/ (with a timestamp suffix so no
+previous reading is ever overwritten) before the new one is written.
 """
 
+import os
 import random
 import shutil
 import textwrap
 from datetime import datetime
-from pathlib import Path
-from typing import List, Optional
 
-FORTUNE_FILE = Path("fortune.md")
-OLD_DIR = Path("old")
+# ---------------------------------------------------------------------------
+# The teller
+# ---------------------------------------------------------------------------
 
-TEXT_WRAP = 60  # wrap width for the fortune text
+TELLER_NAME = "Barbara Von Featherbottom"
+TELLER_MOTTO = "Introspective by nature, sassy by accident."
+TELLER_CREDENTIALS = "(credentials: one pond, zero regrets, a mild distrust of horoscopes)"
 
+# Introspective fortunes — reflective, a little self-aware, a lot of sass.
 FORTUNES = [
-    "You will be successful this week. The stars have confirmed it, "
-    "which is impressive, because the stars do not usually bother "
-    "confirming anything.",
-    "A small windfall approaches. It is a coupon for ten percent off "
-    "an item you did not need. You will use it. I can see that "
-    "already, and I am a goose.",
-    "Someone is thinking about you right now. Specifically, they are "
-    "thinking about how you hold your fork. Change nothing. It is "
-    "working, and you are not that subtle.",
-    "A significant stranger will enter your life. They will be in a "
-    "queue. You will both pretend not to notice each other. "
-    "Classic, honestly.",
-    "Your luck is about to turn. Do not panic, do not make plans, "
-    "and do not wear anything bright. The universe finds bright "
-    "presumptuous, and the universe keeps score.",
-    "A major decision looms. The stars say yes. The moon says "
-    "'whatever, you will do it anyway.' The moon has more "
-    "experience than the stars, so file that under useful.",
-    "Wealth is on the horizon. The horizon is far away, mostly "
-    "water, and currently occupied by other people's wealth. Plan "
-    "accordingly.",
-    "This month brings true love. It will be self-love, which is "
-    "the only kind that does not require a second goose. You are "
-    "welcome.",
-    "Avoid a costly mistake this week. Easy: do what you were going "
-    "to do anyway. Since you were going to do it anyway, this "
-    "advice cost you nothing, and it will save you everything.",
-    "A long-awaited opportunity arrives. It will look suspiciously "
-    "like a Tuesday. Embrace the Tuesday. The Tuesday, in turn, "
-    "will not be thrilled, but it will accept your thanks.",
-    "You will be asked for your opinion. Give a short one. The "
-    "stars cannot stress-test what you will say, and frankly, they "
-    "do not care, and neither should you.",
-    "An enemy will be defeated. It will be the snooze button. This "
-    "is the war. Win it, and the rest of your morning will be "
-    "legendary, in a small way.",
+    "A door you left open in your mind will let something back in tonight. "
+    "You already know what it is. You just named it something else so you "
+    "wouldn't have to look at it. Look.",
+    "You are not as inconsistent as you believe. You are a person in several "
+    "seasons, all at once. Stop auditing the seasons. Let it rain.",
+    "Someone is about to misread your kindness as weakness. Let them. "
+    "You were never doing it for their review.",
+    "The thought you keep replaying at 2 a.m. is not a problem. "
+    "It is a message you wrote to yourself and forgot to open. "
+    "Open it. It says: 'you're doing fine, you overthinker.'",
+    "You will be asked to explain yourself again this week. "
+    "The answer you actually want to give is true. "
+    "The one you rehearse is just safer. This time, choose the true one. "
+    "The other one has been rehearsing alone for years. Let it retire.",
+    "A small, quiet thing you did for someone a long time ago is still "
+    "compounding. You did not notice because you never expected interest. "
+    "You were expecting a bill. It is not a bill.",
+    "You do not need more discipline. You need fewer arguments with "
+    "yourself. Every time you negotiate with your future self, "
+    "you lose twice: once for the excuse, once for the regret. "
+    "Settle the case. Both sides are you.",
+    "The mirror is not your enemy. It is just very on time. "
+    "Whatever you are becoming is already there, "
+    "standing behind your reflection, waiting for you to acknowledge the promotion.",
+    "You will avoid a conversation for the third time. The second time "
+    "was practice. This one is the audition. Go in soft, speak straight. "
+    "You have been a good listener for years — someone deserves the same.",
+    "Somewhere between 3 and 4 p.m., a thought will hit you that is not "
+    "yours. It belongs to an older, braver you who has already finished "
+    "this chapter. Write it down before it walks away. It does not visit often.",
 ]
 
-# A sassy goose: tilted head, one eye squinted in disdain,
-# beak set, standing smugly in a very small pond.
+# ---------------------------------------------------------------------------
+# The sassy goose (ASCII art) — long neck, judgey eye, smug beak,
+# one eyebrow raised, standing on purpose.
+# ---------------------------------------------------------------------------
+
 GOOSE = r"""
-                         ( hmph )
-                       .-~~~~~~-.
-                      (  o      - )
-                       \    __  /
-                        \  (()) /
-                         '.___.-'
-                          |    |
-                          |    |
-                         /|    |\
-                        /  |  |  \
-                       /   |  |   \
-                      /  .------.  \
-                     /  /        \  \
-                    |  |   ~~~   |  |
-                    |  |         |  |
-                    |  \________/  |
-                     \             /
-                      '-.........-'
-                          |    |
-                          |    |
-                         _|    |_
-                        (o)    (o)
-                 ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~ ~
+                __
+              .----.
+             / o  \__
+             \   /   ( hmph )
+              \__/
+              |  |
+              |  |
+             _/  \_
+            /      \
+           /        \
+          /          \
+         |            |
+         |            |
+          \          /
+           \        /
+            \______/
+              |  |
+              |  |
+             _|  |_
+            (o)   (o)
 """
 
-
-def archive_previous() -> Optional[Path]:
-    """Move an existing fortune.md into ./old/ and return its new path."""
-    if not FORTUNE_FILE.exists():
-        return None
-    OLD_DIR.mkdir(exist_ok=True)
-    dest = OLD_DIR / FORTUNE_FILE.name
-    if dest.exists():
-        stamped = FORTUNE_FILE.stem + "-" + datetime.now().strftime("%Y%m%d-%H%M%S")
-        dest = OLD_DIR / (stamped + ".md")
-    shutil.move(str(FORTUNE_FILE), str(dest))
-    return dest
+DIVIDER = "· · · ─────────────── ✦ ─────────────── · · ·"
 
 
-def build_content() -> List[str]:
-    """Assemble the fortune text lines (without the outer border)."""
-    fortune = random.choice(FORTUNES)
-    cast = datetime.now().strftime("%Y-%m-%d %H:%M")
+def wrap_centered(text, width):
+    """Wrap text and center each resulting line to `width`."""
+    lines = textwrap.wrap(text, width=width) or [""]
+    return [line.center(width) for line in lines]
 
-    bar = "*" * 43
-    tilde = "~" * 41
-    lines: List[str] = []
 
-    lines.append("")
-    lines.append(bar)
-    lines.append("*" + "THE SASSY GOOSE".center(41) + "*")
-    lines.append("*" + "FORTUNE TELLER".center(41) + "*")
-    lines.append(bar)
-    lines.append("")
-    lines.append("             Barbara Von Featherbottom")
-    lines.append("          Sassy by nature, psychic by accident")
-    lines.append("    (credentials: one pond, two ducks, zero regrets)")
-    lines.append("")
-    lines.append("               Cast on " + cast)
-    lines.append("        (readings are final, refunds are a myth)")
-    lines.append("")
-    lines.append("   " + tilde)
-    lines.append("   YOUR FORTUNE FOR TODAY")
-    lines.append("   " + tilde)
-    lines.append("")
+def build_box(inner_lines, width):
+    """Wrap pre-centered lines in a double-line ASCII border."""
+    width += 4  # 2 left pad + 2 right pad
+    top = "╔" + "═" * width + "╗"
+    bottom = "╚" + "═" * width + "╝"
+    rows = [top]
+    for line in inner_lines:
+        content = line.ljust(width)
+        rows.append("║ " + content + " ║")
+    rows.append(bottom)
+    return rows
 
-    wrapped = textwrap.wrap(fortune, TEXT_WRAP) or [fortune]
-    for i, chunk in enumerate(wrapped):
-        if i == 0:
-            lines.append('   "' + chunk)
-        elif i == len(wrapped) - 1:
-            lines.append("   " + chunk + '"')
-        else:
-            lines.append("   " + chunk)
-    lines.append("")
 
-    lines.append("~*~*~*~*~*~*~*~*~*~*~*~  ( hmph )  ~*~*~*~*~*~*~*~*~*~*~*~*~*~")
-    lines.append("")
-    lines.extend(GOOSE.strip("\n").splitlines())
-    lines.append("")
-    lines.append("      - Barbara, who saw your future and found it")
-    lines.append('        "surprisingly adequate."')
-    lines.append("")
+def assemble(fortune, when):
+    """Build the full framed fortune as a list of lines."""
+
+    inner_width = 52
+    lines = []
+    lines.append("".center(inner_width))
+    lines.append("✦ · · · · · · · · · · · · · · · · · · · · · · ✦".center(inner_width))
+    lines.append("T H E   S A S S Y   G O O S E   O R A C L E".center(inner_width))
+    lines.append("".center(inner_width))
+    lines.append(TELLER_NAME.center(inner_width))
+    lines.append(TELLER_MOTTO.center(inner_width))
+    lines.append(TELLER_CREDENTIALS.center(inner_width))
+    lines.append("".center(inner_width))
+    lines.append(f"~ Cast on {when} ~".center(inner_width))
+    lines.append("(readings are final; refunds are a myth)".center(inner_width))
+    lines.append("".center(inner_width))
+    lines.append("~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~".center(inner_width))
+    lines.append("Y O U R   F O R T U N E".center(inner_width))
+    lines.append("~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~ · ~".center(inner_width))
+    lines.append("".center(inner_width))
+
+    # The fortune, wrapped and centered.
+    lines += wrap_centered(fortune, 46)
+
+    lines.append("".center(inner_width))
+
+    # The divider between the fortune and the sassy goose.
+    lines.append(DIVIDER.center(inner_width))
+    lines.append("".center(inner_width))
+
+    # The sassy goose, centered as a block (preserving its internal
+    # alignment — centering each line individually would shear the art).
+    goose_lines = GOOSE.strip("\n").split("\n")
+    goose_block = max(len(l) for l in goose_lines)
+    block_pad = max((inner_width - goose_block) // 2, 0)
+    for goose_line in goose_lines:
+        lines.append(" " * block_pad + goose_line.ljust(goose_block))
+
+    lines.append("".center(inner_width))
+    lines.append("( hmph. that's all you're getting.)".center(inner_width))
+    lines.append("".center(inner_width))
     return lines
 
 
-def frame(lines: List[str]) -> str:
-    """Wrap the content in a full ASCII border, centering every line."""
-    inner = max(len(line) for line in lines) + 4
-    top = "+" + "=" * inner + "+"
-    body = ["|" + line.center(inner) + "|" for line in lines]
-    return "\n".join([top] + body + [top]) + "\n"
+def archive_existing(path):
+    """Move an existing fortune.md into ./old/ with a timestamp suffix."""
+    if not os.path.exists(path):
+        return None
+    old_dir = os.path.join(os.path.dirname(path) or ".", "old")
+    os.makedirs(old_dir, exist_ok=True)
+    stamp = datetime.now().strftime("%Y%m%d-%H%M%S")
+    dest = os.path.join(old_dir, f"fortune-{stamp}.md")
+    # Never clobber a previous archive (two runs in the same second).
+    counter = 1
+    while os.path.exists(dest):
+        dest = os.path.join(old_dir, f"fortune-{stamp}-{counter}.md")
+        counter += 1
+    shutil.move(path, dest)
+    return dest
 
 
-def main() -> None:
-    archived = archive_previous()
-    text = frame(build_content())
-    FORTUNE_FILE.write_text(text, encoding="utf-8")
+def main():
+    fortune = random.choice(FORTUNES)
+    when = datetime.now().strftime("%Y-%m-%d %H:%M")
 
-    print(text)
-    note = "[ fortune written to " + str(FORTUNE_FILE)
-    if archived is not None:
-        note += " (previous version archived to " + str(archived) + ")"
-    note += " ]"
-    print(note)
+    out_path = os.path.join(os.getcwd(), "fortune.md")
+    archived = archive_existing(out_path)
+
+    content_lines = assemble(fortune, when)
+    inner_width = max(len(l) for l in content_lines)
+    box = build_box(content_lines, inner_width)
+    with open(out_path, "w", encoding="utf-8") as f:
+        f.write("\n".join(box) + "\n")
+
+    print(f"Fortune written to {out_path}")
+    if archived:
+        print(f"Previous fortune archived to {archived}")
 
 
 if __name__ == "__main__":
